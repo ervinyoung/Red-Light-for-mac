@@ -59,7 +59,7 @@ div.rl-item { padding-bottom: calc(1.5 * var(--u)); }
    that a mouse is over a level: its thumb answers, before it is taken. @property lets it glide; where that is missing, it needs the 0 below. */
 @property --near { syntax: '<number>'; inherits: true; initial-value: 0; }
 .rl-pill {
-  --inset: .045817; --long: calc(251 * var(--u)); --x: calc((var(--inset) + var(--p) * (1 - 2 * var(--inset))) * var(--long)); --near: 0;
+  --inset: .045817; --long: calc(251 * var(--u)); --end: calc(var(--inset) * var(--long)); --x: calc(var(--end) + var(--p) * (var(--long) - 2 * var(--end))); --near: 0;
   position: relative; width: var(--long); height: calc(23 * var(--u)); touch-action: pan-y pinch-zoom; transition: --near .2s ease-out;
 }
 .rl-pill:not(.rl-choice) { cursor: ew-resize; }

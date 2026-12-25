@@ -30,7 +30,7 @@
 @supports (color: color(display-p3 1 1 1)) { .full-red { --light: color(display-p3 1 .175 0); } .room { --light: color(display-p3 1 .2578 0); } }
 /* Night Shift at its warmest: the color of 2,837 K. */
 .night-shift { --tint: 0; --light: rgb(255 178 99); }
-.night-shift, .full-red, .dark {
+.night-shift, .full-red, .sky {
   position: absolute; inset: -1px;
   background: #000;                                       /* where the picture ends a hair early, WebKit would show --light */
   background-image: linear-gradient(var(--light) 0 0), linear-gradient(rgb(128 128 128 / var(--tint)) 0 0), var(--scene);
@@ -68,17 +68,28 @@
 @keyframes lit { 0%, 14% { opacity: 1; } 22%, 36% { opacity: .41; } 44%, 100% { opacity: 0; } }
 @keyframes mid { 0%, 58% { opacity: 1; } 66%, 82% { opacity: .39; } 90%, 100% { opacity: 0; } }
 
-/* 3. The Mac in a room, twice: in the dark, where only its display gives light, which Red warms, and what the room's light adds to that. js/room.js has the
-   switch, which is all of the tile. The light falls from above, out of the picture: on the Mac, and as a gradient on what is behind it. */
-.room { --on: 0; --stir: 0; --from: 50% 55%; --size: cover; background: #000; transition: --stir .25s ease-out; }
-.dark { --scene: url(../img/room.webp); }
-.lights { position: absolute; inset: -1px; background: url(../img/room-light.webp) var(--from) / var(--size) no-repeat, radial-gradient(150% 119% at 50% -12%, rgb(220 211 197), rgb(217 208 195), rgb(211 201 187), rgb(198 188 176), rgb(182 173 161), rgb(164 155 145), rgb(145 137 128), rgb(126 120 111), rgb(110 104 97), rgb(96 91 84), rgb(85 80 74), rgb(76 72 66), rgb(69 65 60)); opacity: calc(var(--on) + var(--stir) * (.08 - .14 * var(--on))); mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
-.room button { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 28px; background: none; cursor: pointer; }
-.room button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
-/* Under a mouse the light stirs, by --stir: it can be switched. @property lets it glide; where that is missing, it needs the 0 above. */
-@property --stir { syntax: '<number>'; inherits: true; initial-value: 0; }
-@media (hover: hover) { .room:has(button:hover) { --stir: 1; } }
+/* 3. The top of Red Light's panel over the desktop's clouds. js/room.js fills it, and moves Red with the room. */
+.room { container-type: inline-size; background: #000; }
+.sky { --scene: url(../img/clouds.webp); --from: 60% 20%; --size: cover; }
+.room .rl-panel {
+  --u: clamp(1.16px, .405cqw, 1.45px); --side: 20px; --lift: 0; --quiet-share: 88%;
+  inset: auto var(--side) var(--side); width: auto; padding-bottom: calc(9 * var(--u)); transform-origin: 50% 50%; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1);
+}
+.room .rl-pill { --grip: 0; --long: calc(100cqw - 2 * var(--side) - 52 * var(--u)); --end: calc(11.5 * var(--u)); }
+/* Clearer glass than css/panel.css has, for there is no text under it. */
+@media not ((prefers-reduced-transparency: reduce) or (prefers-contrast: more)) {
+  .room .rl-panel {
+    background: color-mix(in srgb, color-mix(in srgb, var(--white) 14%, #000) 55%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+    box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--white) 20%, transparent), inset 0 1px .5px color-mix(in srgb, var(--white) 35%, transparent),
+      inset 0 -1px .5px color-mix(in srgb, var(--white) 12%, transparent), 0 0 0 .5px rgb(0 0 0 / .35), 0 18px 50px rgb(0 0 0 / .4);
+  }
+}
+/* All of the tile is a button, and the panel answers it. */
+@media (hover: hover) { .room:has(> button:hover) .rl-panel { scale: 1.02; } }
+.room:has(> button:active) .rl-panel { scale: .985; }
+.room > button { position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 28px; background: none; cursor: pointer; }
+.room > button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 
 @media (max-width: 734px) { .display { --at: 142px; } }
-@media (prefers-reduced-motion: reduce) { .line::after { transition: none; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .line::after, .room .rl-panel { transition: none; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
 @media print { .tiles { flex-wrap: wrap; } .tiles li { break-inside: avoid; } .tile i { print-color-adjust: exact; } }

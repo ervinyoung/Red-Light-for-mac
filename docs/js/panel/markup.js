@@ -30,12 +30,17 @@ const names = `<div class="rl-names">${['5s', '10s', '30s', '1m', '5m'].map(name
 const item = (part, title, mark, name = title) => `<button class="rl-item" data-part="${part}" aria-label="${name}">${icon(mark)}${title}</button>`;
 const END = '<div class="rl-rule rl-end"></div>';
 
-export const FACE = `
+const TOP = `
 <div class="rl-title">Red Light<button class="rl-switch" data-part="switch" role="switch" aria-label="Red Light"></button></div>
 <div class="rl-subtitle" data-part="subtitle"></div>
-<div class="rl-rule"></div>
+<div class="rl-rule"></div>`;
+const RED = level('red', 'Red', 'sun');
+
+/** The panel down to its first level, for the tile that js/room.js fills. */
+export const GLANCE = TOP + RED;
+export const FACE = `${TOP}
 <div class="rl-fold" data-part="controls"><div>
-  ${level('red', 'Red', 'sun')}${END}
+  ${RED}${END}
   ${level('keyboard', 'Keyboard Backlight', 'keys', [.1, .2, .3, .4, .5])}
   <div class="rl-header">Turn Off After Inactivity</div>
   ${slider('idle', 'Turn Off After Inactivity', 'timer', `<div class="rl-track"></div>${names}<div class="rl-thumb"><div class="rl-capsule">${names}</div></div>`, 'rl-choice')}${END}

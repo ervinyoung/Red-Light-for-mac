@@ -1,21 +1,17 @@
 /** How the panel's face behaves: the app's levels, their words, and what each control does, on an evening in a dim room. */
 
-import { FACE, RADIUS, WAY, LONG } from './markup.js';
+import { FACE } from './markup.js';
+import { colorPanel, colorThumb, colorTrack } from './colors.js';
 import { Slider } from './slider.js';
 import { RED, KEYBOARD } from './scales.js';
 import { IN_AN_HOUR, SUNRISE } from '../desktop.js';
-import { clamp, mix } from '../math.js';
-import { warmed, ink } from '../warmth.js';
+import { clamp } from '../math.js';
 
 const SCALES = { red: RED, keyboard: KEYBOARD };
 /* What the app might pick here, after a few evenings with someone: 30% and Extra Dim 4 for the night; no Red, and the keyboard at 51%, for the day. */
 const NIGHT = { red: .3, keyboard: .4 }, DAY = { red: 0, keyboard: .754 };
 const TIMES = ['5 seconds', '10 seconds', '30 seconds', '1 minute', '5 minutes'];
 const FADES = { response: .9, damping: 1 };               // how a level goes when the app chooses it
-
-/* The app's blue, in Display P3, and the red it goes over to: as the display warms it, blue would turn green. */
-const BLUE = [.22, .483, .966], EMBER = [.78, .3, .1];
-const TRACK = Array.from({ length: 17 }, (_, i) => i / 16);        // where a track's gradient has its colors, along the thumb's way
 
 /**
  * Fills `root` with the panel's face. `changed()` hears every move of either level, and `taken()` a visitor's hand on any control, before it does
@@ -30,20 +26,13 @@ export function createFace(root, { changed, taken }) {
   const auto = () => on && !paused;
   const write = (part, words) => { if ($(part).textContent !== words) $(part).textContent = words; };
 
-  /** Everything on the panel is on the display too, and turns red with it. */
   function color() {
-    const red = +now.red.toFixed(3), shown = c => ink(warmed(c, red));
+    const red = +now.red.toFixed(3);
     for (const name of names) {
-      const { color, place, top } = SCALES[name];
-      $(name).style.setProperty('--color', shown(color(place(now[name]))));
-      if (red !== tone) $(name).style.setProperty('--ramp', `linear-gradient(90deg, ${TRACK.map(t => `${shown(color(t * top))} ${((RADIUS + WAY * t) / LONG * 100).toFixed(2)}%`)})`);
+      colorThumb($(name), SCALES[name], SCALES[name].place(now[name]), red);
+      if (red !== tone) colorTrack($(name), SCALES[name], red);
     }
-    if (red === tone) return;
-    tone = red;
-    const over = clamp((red - .3) * 4, 0, 1), white = warmed([1, 1, 1], red);
-    root.style.setProperty('--red', red);
-    root.style.setProperty('--white', ink(white));
-    root.style.setProperty('--accent', ink(white.map((w, i) => w * mix(BLUE[i], EMBER[i], over))));
+    if (red !== tone) colorPanel(root, tone = red);
   }
   function label(name, place = SCALES[name].place(now[name])) {
     write(`${name}-value`, (auto() && !held[name] ? 'Auto · ' : '') + SCALES[name].spoken(place));
