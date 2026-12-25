@@ -24,5 +24,6 @@ export function press(act) {
   const button = document.createElement('button');
   button.type = 'button';
   button.addEventListener('click', act);
+  button.addEventListener('mousedown', event => event.preventDefault());                   // no focus from a mouse: the next key, even ⌘, would ring the tile
   return button;
 }

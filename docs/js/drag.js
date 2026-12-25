@@ -57,7 +57,7 @@ export function drag(el, press, hold = el) {
   });
 
   hold.addEventListener('keydown', e => {                 // brings the ring: Chromium shows none for as long as a focus lasts that came without it
-    if (!e.metaKey && !e.ctrlKey && !e.altKey && hold.matches(':focus:not(:focus-visible)')) { hold.blur(); hold.focus({ preventScroll: true }); }
+    if (e.key !== 'Shift' && !e.metaKey && !e.ctrlKey && !e.altKey && hold.matches(':focus:not(:focus-visible)')) { hold.blur(); hold.focus({ preventScroll: true }); }
   });
 
   // Once a drag drifts 10 px up or down, iOS would scroll and take it away, unless every move of the finger is kept from it. It asks who listens

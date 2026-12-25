@@ -23,6 +23,7 @@ export function turn(row) {
 
   back.addEventListener('click', () => bring(before()));
   on.addEventListener('click', () => bring(after()));
+  bar.addEventListener('mousedown', event => event.preventDefault());                      // as in tile.js
   row.addEventListener('scroll', look, { passive: true });
   new ResizeObserver(look).observe(row);
   row.after(bar);

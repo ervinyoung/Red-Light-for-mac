@@ -3,7 +3,7 @@
 .tiles {
   --gap: 20px; --height: clamp(440px, var(--content) * .36, 490px); --narrow: max(276px, (var(--content) - 2 * var(--gap)) / 3.87); --broad: calc(var(--content) - 2 * (var(--narrow) + var(--gap)));
   display: flex; gap: var(--gap); margin-top: clamp(44px, 6vw - 12px, 84px); padding: 12px var(--side); list-style: none;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); overscroll-behavior-x: contain; scrollbar-width: none; outline-offset: -3px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); overscroll-behavior-x: contain; scrollbar-width: none;
   touch-action: manipulation;                              /* once more: Safari doesn't hand html's on to what scrolls by itself */
 }
 .tiles::-webkit-scrollbar { display: none; }

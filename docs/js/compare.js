@@ -27,7 +27,7 @@ export function compare(tile) {
     const onLine = line.contains(event.target), grip = onLine ? at - place(event.clientX) : 0;
     let before, hand, behind = 0;
     const follow = () => show(place(hand) + grip - behind);
-    event.preventDefault();                                 // or a finger's tap beside the line gives the focus to the row of tiles: it is the line's, below
+    event.preventDefault();                                 // a finger's tap beside the line gives the focus to the line, below
     display.classList.toggle('held', onLine);
     return {
       taken(x) {
