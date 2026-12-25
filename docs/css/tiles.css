@@ -91,7 +91,7 @@
 .room, .true-color { container-type: inline-size; }
 .room { background: #000; }
 .apps { position: absolute; inset: 0; isolation: isolate; }
-.tile .rl-panel { --lift: 0; --quiet-share: 88%; inset: auto var(--side) var(--side); width: auto; padding-bottom: calc(9 * var(--u)); transform-origin: 50% 50%; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1); }
+.tile .rl-panel { --lift: 0; --quiet-share: 88%; inset: auto var(--side) var(--side); width: auto; padding-bottom: calc(9 * var(--u)); transform-origin: 50% 50%; scale: var(--swell, 1); transition: scale .4s cubic-bezier(.3, 1.4, .5, 1); }
 @media not ((prefers-reduced-transparency: reduce) or (prefers-contrast: more)) {
   .tile .rl-panel {
     background: color-mix(in srgb, color-mix(in srgb, var(--white) 14%, #000) 55%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
@@ -99,18 +99,19 @@
       inset 0 -1px .5px color-mix(in srgb, var(--white) 12%, transparent), 0 0 0 .5px rgb(0 0 0 / .35), 0 18px 50px rgb(0 0 0 / .4);
   }
 }
-@media (hover: hover) { .tile:has(> button:hover) .rl-panel { scale: 1.02; } }
-.tile:has(> button:active) .rl-panel { scale: .985; }
+@media (hover: hover) { .tile:has(> button:hover) { --swell: 1.02; } }
+.tile:has(> button:active) { --swell: .985; }
 .tile > button { position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 28px; background: none; cursor: pointer; }
 .tile > button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 
 /* 3. The top of Red Light's panel over the desktop's clouds, under the room's name. js/room.js fills them, and moves Red with the room. */
 .sky { --scene: url(../img/clouds.webp); --from: 60% 20%; --size: cover; }
 .room > * { --u: clamp(1.16px, .405cqw, 1.45px); --side: 20px; }
-/* See-through, and in line with the panel's left edge: its first letter is, for a letter starts .056em after its box. */
+/* See-through, and in line with the panel's left edge, also as the panel swells: its first letter is, for a letter starts .056em after its box. */
 .room-name {
   position: absolute; left: calc(var(--side) - .056em); top: calc(var(--side) + 5 * var(--u));
   font-size: calc(24 * var(--u)); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; color: color-mix(in srgb, var(--white) 58%, transparent);
+  translate: calc((1 - var(--swell, 1)) * (50cqw - var(--side))); transition: translate .4s cubic-bezier(.3, 1.4, .5, 1);
 }
 .room .rl-pill { --grip: 0; --long: calc(100cqw - 2 * var(--side) - 52 * var(--u)); --end: calc(11.5 * var(--u)); }
 @media (prefers-contrast: more) { .room-name { color: var(--white); } }
@@ -147,5 +148,5 @@
 .rl-item:not(.video) > svg + svg, .rl-item.video > svg:first-child { display: none; }
 
 @media (max-width: 734px) { .display { --at: 142px; } }
-@media (prefers-reduced-motion: reduce) { .line::after, .tile .rl-panel { transition: none; } .apps > i { transition: none; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .line::after, .tile .rl-panel, .room-name { transition: none; } .apps > i { transition: none; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
 @media print { .tiles { flex-wrap: wrap; overflow: visible; } .tiles p { animation: none; } .turn { display: none; } .tiles li { break-inside: avoid; } .tile i { print-color-adjust: exact; } }
