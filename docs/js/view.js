@@ -2,7 +2,8 @@
 
 import { smooth } from './math.js';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+/** Whether the visitor wants things to stand still: `calm.matches`. */
+export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 /** Calls `start` once, when `element` is almost in view. */
 export function whenNear(element, start) {

@@ -24,13 +24,13 @@
 }
 
 /* What Red does to a picture, --scene: its colors go to gray by --tint, then the display's white is --light. js/warmth.js knows the curve; here is
-   what it gives where a tile rests, 100% and, at 11:00 PM, 90%. The display is a Mac's, so --light is in its own primaries, Display P3. */
+   what it gives where a tile rests, 100% and, in the dark room, 90%. The display is a Mac's, so --light is in its own primaries, Display P3. */
 .full-red { --tint: .5; --light: rgb(255 45 0); }
-.evening { --red: .9; --tint: .375; --light: rgb(255 66 0); }
-@supports (color: color(display-p3 1 1 1)) { .full-red { --light: color(display-p3 1 .175 0); } .evening { --light: color(display-p3 1 .2578 0); } }
+.room { --tint: .375; --light: rgb(255 66 0); }
+@supports (color: color(display-p3 1 1 1)) { .full-red { --light: color(display-p3 1 .175 0); } .room { --light: color(display-p3 1 .2578 0); } }
 /* Night Shift at its warmest: the color of 2,837 K. */
 .night-shift { --tint: 0; --light: rgb(255 178 99); }
-.night-shift, .full-red, .evening i {
+.night-shift, .full-red, .dark {
   position: absolute; inset: -1px;
   background: #000;                                       /* where the picture ends a hair early, WebKit would show --light */
   background-image: linear-gradient(var(--light) 0 0), linear-gradient(rgb(128 128 128 / var(--tint)) 0 0), var(--scene);
@@ -68,12 +68,17 @@
 @keyframes lit { 0%, 14% { opacity: 1; } 22%, 36% { opacity: .41; } 44%, 100% { opacity: 0; } }
 @keyframes mid { 0%, 58% { opacity: 1; } 66%, 82% { opacity: .39; } 90%, 100% { opacity: 0; } }
 
-/* 3. The evening. js/evening.js runs its clock and its red. */
-.evening { --scene: url(../img/clouds.webp); --from: 62% 0; --size: cover; container-type: inline-size; background: #222; }
-.evening i::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 62% at 10% 0, rgb(0 0 0 / calc(var(--red) * .76)) 22%, transparent); }   /* night falls: 4.5:1 under the clock */
-.evening time { position: absolute; left: 26px; top: 26px; font-size: 12.5cqw; line-height: 1; letter-spacing: -.03em; color: var(--light); }
-.evening time.running { font-variant-numeric: tabular-nums; }
+/* 3. The Mac in a room, twice: in the dark, where only its display gives light, which Red warms, and what the room's light adds to that. js/room.js has the
+   switch, which is all of the tile. The light falls from above, out of the picture: on the Mac, and as a gradient on what is behind it. */
+.room { --on: 0; --stir: 0; --from: 50% 55%; --size: cover; background: #000; transition: --stir .25s ease-out; }
+.dark { --scene: url(../img/room.webp); }
+.lights { position: absolute; inset: -1px; background: url(../img/room-light.webp) var(--from) / var(--size) no-repeat, radial-gradient(150% 119% at 50% -12%, rgb(220 211 197), rgb(217 208 195), rgb(211 201 187), rgb(198 188 176), rgb(182 173 161), rgb(164 155 145), rgb(145 137 128), rgb(126 120 111), rgb(110 104 97), rgb(96 91 84), rgb(85 80 74), rgb(76 72 66), rgb(69 65 60)); opacity: calc(var(--on) + var(--stir) * (.08 - .14 * var(--on))); mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
+.room button { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 28px; background: none; cursor: pointer; }
+.room button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+/* Under a mouse the light stirs, by --stir: it can be switched. @property lets it glide; where that is missing, it needs the 0 above. */
+@property --stir { syntax: '<number>'; inherits: true; initial-value: 0; }
+@media (hover: hover) { .room:has(button:hover) { --stir: 1; } }
 
 @media (max-width: 734px) { .display { --at: 142px; } }
 @media (prefers-reduced-motion: reduce) { .line::after { transition: none; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
-@media print { .tiles { flex-wrap: wrap; } .tiles li { break-inside: avoid; } .tile i { print-color-adjust: exact; } .evening i::after { display: none; } }   /* WebKit prints that gradient as plain black */
+@media print { .tiles { flex-wrap: wrap; } .tiles li { break-inside: avoid; } .tile i { print-color-adjust: exact; } }

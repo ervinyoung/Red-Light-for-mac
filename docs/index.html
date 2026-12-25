@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Red Light: for your Mac after dark</title>
-<meta name="description" content="Red Light takes your Mac’s screen past Night Shift, all the way to red, and its keyboard darker than macOS’s dimmest. For Mac with Apple silicon.">
+<title>Red Light for Mac</title>
+<meta name="description" content="Red Light for Mac takes your screen past Night Shift, all the way to red, and your keyboard darker than macOS’s dimmest. Needs Apple silicon.">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="Red Light: for your Mac after dark">
+<meta property="og:title" content="Red Light for Mac">
 <meta property="og:description" content="Your screen goes past Night Shift, all the way to red. Your keyboard goes darker than macOS’s dimmest.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ervinyoung.github.io/Red-Light-for-mac/">
@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="css/film.css">
 <link rel="stylesheet" href="css/panel.css">
 <link rel="stylesheet" href="css/tiles.css">
+<link rel="stylesheet" href="css/more.css">
 <!-- Every module, asked for at once, so that the film can ask for its pictures as soon as it can. Those aren't preloaded: Chrome 156 fails a
      fetch() that meets its own preload halfway, and Safari loads the picture twice. -->
 <link rel="modulepreload" href="js/main.js">
@@ -51,10 +52,11 @@
 <link rel="modulepreload" href="js/desktop.js">
 <link rel="modulepreload" href="js/gl.js">
 <link rel="modulepreload" href="js/math.js">
+<link rel="modulepreload" href="js/more.js">
 <link rel="modulepreload" href="js/warmth.js">
 <link rel="modulepreload" href="js/compare.js">
 <link rel="modulepreload" href="js/drag.js">
-<link rel="modulepreload" href="js/evening.js">
+<link rel="modulepreload" href="js/room.js">
 <link rel="modulepreload" href="js/view.js">
 <!-- The film takes the first screen, if the browser has color-mix, the newest thing it needs. Without scripts, or if they can't be had or don't fit
      each other, as just after an update, the headline and a still stand there. -->
@@ -65,8 +67,8 @@
 
 <header class="bar">
   <div class="wide">
-    <span class="bar-name">Red Light</span>
-    <span class="pill soon">Coming soon</span>
+    <span class="bar-name">Red Light for&nbsp;Mac</span>
+    <span class="soon">Coming soon</span>
   </div>
 </header>
 
@@ -82,7 +84,7 @@
   <section class="feature" aria-labelledby="feature">
     <div class="wide words">
       <img src="img/icon-small.webp" width="52" height="52" alt="">
-      <p class="name">Red Light</p>
+      <p class="name">Red Light for&nbsp;Mac</p>
       <h2 class="headline" id="feature">Redder screen.<br>Darker keys.</h2>
       <p class="intro">Your Mac could always do this.<br><strong>Red Light gives you the controls,</strong> then sets them for you.</p>
     </div>
@@ -95,7 +97,7 @@
             <div class="line"></div>
           </div>
         </div>
-        <p><strong>Night Shift stops at orange.</strong> Red&nbsp;Light goes all the&nbsp;way&nbsp;to&nbsp;red.</p>
+        <p><strong>Night Shift stops at orange.</strong> Red&nbsp;Light goes all the&nbsp;way&nbsp;to&nbsp;red. Some studies suggest less blue light from screens at night may help you&nbsp;sleep.<sup><a href="#note-1" aria-label="Footnote 1">1</a></sup></p>
       </li>
       <li>
         <div class="tile keys">
@@ -106,17 +108,82 @@
         <p><strong>Dimmer than macOS’s dimmest.</strong><br>Down to 1/27 the&nbsp;light.</p>
       </li>
       <li>
-        <div class="tile evening"><i></i><time datetime="23:00">11:00 PM</time></div>
-        <p><strong>Runs itself.</strong> Fades&nbsp;in&nbsp;at&nbsp;sunset. Learns&nbsp;from&nbsp;you.</p>
+        <div class="tile room"><i class="dark"></i><i class="lights"></i></div>
+        <p><strong>Adapts to your room.</strong> Eases&nbsp;off in bright&nbsp;light, goes&nbsp;deeper in the&nbsp;dark.</p>
       </li>
     </ul>
+
+    <details class="more">
+      <summary><span><span class="see">See more</span><span class="less">See less</span></span></summary>
+      <ul role="list" aria-label="More features">
+        <li>
+          <div class="mini globe"><svg viewBox="0 0 300 225" aria-hidden="true">
+            <defs>
+              <radialGradient id="dusk" gradientUnits="userSpaceOnUse" cx="150" cy="66" r="84"><stop offset="0" stop-color="#ff4a00" stop-opacity=".743"/><stop offset=".15" stop-color="#ff4a00" stop-opacity=".669"/><stop offset=".3" stop-color="#ff4a00" stop-opacity=".487"/><stop offset=".45" stop-color="#ff4a00" stop-opacity=".287"/><stop offset=".6" stop-color="#ff4a00" stop-opacity=".135"/><stop offset=".8" stop-color="#ff4a00" stop-opacity=".0316"/><stop offset="1" stop-color="#ff4a00" stop-opacity="0"/></radialGradient>
+              <radialGradient id="air" gradientUnits="userSpaceOnUse" cx="150" cy="60" r="66"><stop offset="0" stop-color="#ff5a14" stop-opacity=".792"/><stop offset=".15" stop-color="#ff5a14" stop-opacity=".713"/><stop offset=".3" stop-color="#ff5a14" stop-opacity=".52"/><stop offset=".45" stop-color="#ff5a14" stop-opacity=".306"/><stop offset=".6" stop-color="#ff5a14" stop-opacity=".144"/><stop offset=".8" stop-color="#ff5a14" stop-opacity=".0337"/><stop offset="1" stop-color="#ff5a14" stop-opacity="0"/></radialGradient>
+              <radialGradient id="rim" gradientUnits="userSpaceOnUse" cx="150" cy="66" r="84"><stop stop-color="#ffe6bd"/><stop offset=".2" stop-color="#ffa030"/><stop offset=".5" stop-color="#ff3d00"/><stop offset="1" stop-color="#ff2d00" stop-opacity="0"/></radialGradient>
+              <linearGradient id="low-sun" x2="0" y2="1"><stop stop-color="#fff0d0"/><stop offset="1" stop-color="#ffb340"/></linearGradient><linearGradient id="ball" x2="0" y2="1"><stop stop-color="#29292c"/><stop offset="1" stop-color="#111113"/></linearGradient>
+              <clipPath id="round"><circle cx="150" cy="112.5" r="45"/></clipPath>
+              <mask id="grid"><g class="tilt" fill="none" stroke="#fff" stroke-width="1.5"><path d="M105 112.5a118 118 0 0 0 90 0M112 88.5a100 100 0 0 0 76 0M112 136.5a100 100 0 0 0 76 0"/>
+                <path style="--at: -160deg" d="M150 67.5a45 45 0 0 1 0 90"/><path style="--at: -110deg" d="M150 67.5a45 45 0 0 1 0 90"/><path style="--at: -60deg" d="M150 67.5a45 45 0 0 1 0 90"/><path style="--at: -10deg" d="M150 67.5a45 45 0 0 1 0 90"/><path style="--at: 40deg" d="M150 67.5a45 45 0 0 1 0 90"/></g></mask>
+            </defs>
+            <g class="orbit"><circle cx="150" cy="66" r="84" fill="url(#dusk)"/><circle class="sun" cx="150" cy="65" r="11" fill="url(#low-sun)"/></g>
+            <circle cx="150" cy="112.5" r="46" fill="url(#ball)"/>
+            <g clip-path="url(#round)"><circle class="orbit" cx="150" cy="60" r="66" fill="url(#air)"/>
+              <g mask="url(#grid)"><path fill="#fff" fill-opacity=".1" d="M104 66h92v93h-92z"/><circle class="orbit" cx="150" cy="66" r="84" fill="url(#rim)"/></g></g>
+            <circle cx="150" cy="112.5" r="45.25" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><circle class="orbit" cx="150" cy="112.5" r="45" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
+          </svg></div>
+          <p>Sunset follows you&nbsp;anywhere.</p>
+        </li>
+        <li>
+          <div class="mini key"><svg viewBox="0 0 300 225" aria-hidden="true">
+            <defs>
+              <radialGradient id="backlight"><stop offset="0" stop-color="#fff0dc" stop-opacity=".495"/><stop offset=".15" stop-color="#fff0dc" stop-opacity=".446"/><stop offset=".3" stop-color="#fff0dc" stop-opacity=".325"/><stop offset=".45" stop-color="#fff0dc" stop-opacity=".191"/><stop offset=".6" stop-color="#fff0dc" stop-opacity=".0898"/><stop offset=".8" stop-color="#fff0dc" stop-opacity=".021"/><stop offset="1" stop-color="#fff0dc" stop-opacity="0"/></radialGradient>
+              <linearGradient id="cap" x2="0" y2="1"><stop stop-color="#313134"/><stop offset="1" stop-color="#151517"/></linearGradient><linearGradient id="cap-edge" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".6" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".14"/></linearGradient>
+              <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+            </defs>
+            <g class="light"><circle cx="150" cy="116" r="112" fill="url(#backlight)"/><rect x="106" y="70" width="88" height="88" rx="22" fill="#fff4e4" fill-opacity=".75" filter="url(#soft)"/></g>
+            <rect class="wave" x="107" y="69.5" width="86" height="86" rx="20" fill="none" stroke="#fff4e4" stroke-width="1.5"/>
+            <g class="cap"><rect x="107" y="69.5" width="86" height="86" rx="20" fill="url(#cap)"/><rect x="107.625" y="70.125" width="84.75" height="84.75" rx="19.375" fill="none" stroke="url(#cap-edge)" stroke-width="1.25"/>
+              <path class="legend" fill="none" stroke="#fff" stroke-width="3" d="M143 105.5V98a7.5 7.5 0 1 0-7.5 7.5h29a7.5 7.5 0 1 0-7.5-7.5v29a7.5 7.5 0 1 0 7.5-7.5h-29a7.5 7.5 0 1 0 7.5 7.5z"/></g>
+          </svg></div>
+          <p>Keys glow at your&nbsp;touch.</p>
+        </li>
+        <li>
+          <div class="mini wake"><svg viewBox="0 0 300 225" aria-hidden="true">
+            <defs>
+              <radialGradient id="morning"><stop offset="0" stop-color="#ff9a3d" stop-opacity=".594"/><stop offset=".15" stop-color="#ff9a3d" stop-opacity=".535"/><stop offset=".3" stop-color="#ff9a3d" stop-opacity=".39"/><stop offset=".45" stop-color="#ff9a3d" stop-opacity=".229"/><stop offset=".6" stop-color="#ff9a3d" stop-opacity=".108"/><stop offset=".8" stop-color="#ff9a3d" stop-opacity=".0252"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></radialGradient>
+              <linearGradient id="soft-sun" x2="0" y2="1"><stop stop-color="#ffe9c4"/><stop offset="1" stop-color="#ffa64d"/></linearGradient><linearGradient id="red-moon" x2="0" y2="1"><stop stop-color="#ff6a2a"/><stop offset="1" stop-color="#ff2d00"/></linearGradient>
+              <mask id="crescent"><path fill="#fff" d="M0 0h300v225H0z"/><circle class="bite" cx="150" cy="112.5" r="30"/></mask>
+            </defs>
+            <circle class="light" cx="150" cy="112.5" r="112" fill="url(#morning)"/>
+            <g class="rays" stroke="#ffc588" stroke-width="5" stroke-linecap="round"><path style="--n: 0" d="M150 75.5v-8.5"/><path style="--n: 1" d="M150 75.5v-8.5"/><path style="--n: 2" d="M150 75.5v-8.5"/><path style="--n: 3" d="M150 75.5v-8.5"/><path style="--n: 4" d="M150 75.5v-8.5"/><path style="--n: 5" d="M150 75.5v-8.5"/><path style="--n: 6" d="M150 75.5v-8.5"/><path style="--n: 7" d="M150 75.5v-8.5"/></g>
+            <g mask="url(#crescent)"><g class="disc"><circle cx="150" cy="112.5" r="25" fill="url(#soft-sun)"/><circle class="moon" cx="150" cy="112.5" r="25" fill="url(#red-moon)"/></g></g>
+          </svg></div>
+          <p>Gentle when you&nbsp;wake.</p>
+        </li>
+        <li>
+          <div class="mini native"><svg viewBox="0 0 300 225" aria-hidden="true">
+            <defs>
+              <radialGradient id="lit"><stop offset="0" stop-color="#ff3d00" stop-opacity=".594"/><stop offset=".15" stop-color="#ff3d00" stop-opacity=".535"/><stop offset=".3" stop-color="#ff3d00" stop-opacity=".39"/><stop offset=".45" stop-color="#ff3d00" stop-opacity=".229"/><stop offset=".6" stop-color="#ff3d00" stop-opacity=".108"/><stop offset=".8" stop-color="#ff3d00" stop-opacity=".0252"/><stop offset="1" stop-color="#ff3d00" stop-opacity="0"/></radialGradient>
+              <linearGradient id="on"><stop stop-color="#ff9900"/><stop offset=".5" stop-color="#ff5b00"/><stop offset="1" stop-color="#ff2d00"/></linearGradient><linearGradient id="track-edge" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+              <linearGradient id="knob" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ece8e6"/></linearGradient><linearGradient id="lens" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".26"/></linearGradient><linearGradient id="lens-edge" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset=".65" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
+            </defs>
+            <ellipse class="light" cx="150" cy="114" rx="146" ry="106" fill="url(#lit)"/>
+            <rect x="90" y="85.5" width="120" height="54" rx="27" fill="#39393d"/><rect class="on" x="90" y="85.5" width="120" height="54" rx="27" fill="url(#on)"/><rect x="90.625" y="86.125" width="118.75" height="52.75" rx="26.375" fill="none" stroke="url(#track-edge)" stroke-width="1.25"/>
+            <g class="knob"><g class="lens"><rect x="130.5" y="90" width="75" height="45" rx="22.5" fill="url(#lens)"/><rect x="131.25" y="90.75" width="73.5" height="43.5" rx="21.75" fill="none" stroke="url(#lens-edge)" stroke-width="1.5"/></g><g class="solid"><rect x="129.5" y="91" width="77" height="46.5" rx="23.25" fill-opacity=".16"/><rect x="130.5" y="90" width="75" height="45" rx="22.5" fill="url(#knob)"/></g></g>
+          </svg></div>
+          <p>Native to macOS&nbsp;27.</p>
+        </li>
+      </ul>
+    </details>
   </section>
 
   <section class="close" aria-labelledby="close">
     <div class="wide words">
       <img src="img/icon-small.webp" width="52" height="52" alt="">
       <h2 class="headline" id="close">Tonight, turn it on.</h2>
-      <span class="pill large soon">Coming soon</span>
+      <p class="soon">Coming soon</p>
       <p class="needs">Apple silicon, macOS 26 or later.</p>
     </div>
   </section>
@@ -124,7 +191,10 @@
 
 <footer>
   <div class="wide">
-    <p>Keyboard light and learning need a&nbsp;MacBook. Night&nbsp;Shift is simulated from 2,837&nbsp;K, <a href="https://doi.org/10.1177/1477153517748189">measured on an&nbsp;iPad</a>. Red&nbsp;Light is not a medical&nbsp;device and is not affiliated with&nbsp;Apple. Mac, MacBook, macOS and Night&nbsp;Shift are trademarks of Apple&nbsp;Inc., registered in the U.S.&nbsp;and other&nbsp;countries.</p>
+    <ol>
+      <li id="note-1">In a <a href="https://doi.org/10.1038/s42003-023-04598-4">lab study of 72&nbsp;men</a>, a display with less of the light that affects the body&nbsp;clock helped them fall asleep faster, but only clearly at the brightest of four settings (Schöllhorn et&nbsp;al., 2023). A <a href="https://doi.org/10.1016/j.sleh.2021.03.005">trial of iPhone Night&nbsp;Shift</a> in 167&nbsp;young adults found no overall difference in sleep (Duraccio et&nbsp;al., 2021). Red&nbsp;Light itself hasn’t been tested in a sleep&nbsp;study.</li>
+    </ol>
+    <p>Keyboard light and adapting to the room need a&nbsp;MacBook. Night&nbsp;Shift is simulated from 2,837&nbsp;K, <a href="https://doi.org/10.1177/1477153517748189">measured on an&nbsp;iPad</a>. Red&nbsp;Light is not a medical&nbsp;device and is not affiliated with&nbsp;Apple. Mac, MacBook, macOS and Night&nbsp;Shift are trademarks of Apple&nbsp;Inc., registered in the U.S.&nbsp;and other&nbsp;countries.</p>
     <nav aria-label="More"><a href="https://github.com/ervinyoung/Red-Light-for-mac">GitHub</a></nav>
   </div>
 </footer>

@@ -1,6 +1,6 @@
 /**
- * The panel's liquid glass: a frosted slab with a round, polished rim, that bends what is behind it, catches the room's light on its edge and
- * throws a shadow. Flat on the display it is macOS's own; lifted, it is thicker, clearer at the rim, and has light and shade of its own.
+ * The panel's liquid glass. As it leaves its icon it is a clear drop, that bends what is behind it and catches the room's light on its rim. From the moment
+ * it is flat it is macOS's own, lifted or not: one frost from edge to edge, a thin line of light around it, a thinner dark one around that, and a shadow.
  */
 
 import { createProgram, createTarget } from './gl.js';
@@ -90,7 +90,7 @@ vec3 haze(vec2 p) { return texture(cloud, (p + ${SEES}.) / frost).rgb; }
 float depth(vec2 p, vec2 half_, float r, float power) {
   vec2 q = abs(p) - half_ + r, c = max(q, 0.);
   float l = pow(pow(c.x, power) + pow(c.y, power), 1. / power);
-  float slope = l > 0. ? length(pow(c, vec2(power - 1.))) / pow(l, power - 1.) : 1.;
+  float slope = l > .01 ? length(pow(c, vec2(power - 1.))) / pow(l, power - 1.) : 1.;
   return (r - l - min(max(q.x, q.y), 0.)) / slope;
 }
 /* Which way the rim faces there. It starts to turn well before the corner does, so what it bends never folds into a swirl. */
@@ -114,42 +114,41 @@ void main() {
   // The shadow: close and faint under a panel that hangs on the display, deep and soft under a lifted one. On the black page it is nothing.
   float dark = 1. - (1. - mix(.2, .34, lift) * shade(p, half_, mix(4., 9., lift), mix(10., 15., lift)))
                   * (1. - .7 * lift * shade(p, half_ - 6. * lift, 34. * lift, 1. + 46. * lift));
-  dark = max(dark, mix(.5, .34, lift) * exp(-pow(max(-d - .3, 0.) / .75, 2.))) * alpha;           // and the line it draws around itself
+  dark = max(dark, .8 * exp(-pow(max(-d - .25, 0.) / .45, 2.))) * alpha;                           // and the line it draws around itself
 
-  // Light bends in the round of the rim as in any glass, and lands the farther in, the higher the slab floats.
-  float shine = max(lift, drop), rim = min(mix(14., 26., shine), .6 * min(half_.x, half_.y)), high = mix(34., 74., lift), lean = 1. - clamp(d / rim, 0., 1.);
+  // Light bends in the round of a drop's rim as in any glass. Once it is flat only a trace of that is left, too little to see an edge within the edge.
+  float rim = min(mix(8., 26., drop), .6 * min(half_.x, half_.y)), high = mix(5., 74., drop), lean = 1. - clamp(d / rim, 0., 1.);
   vec2 out_ = facing(p, half_);
   vec3 round_ = vec3(out_ * lean, sqrt(1. - lean * lean));
-  float reach = high + rim * round_.z;
+  float reach = high + rim * round_.z * drop;
   vec3 ray = refract(vec3(0, 0, -1), round_, 1. / 1.5);
   vec2 to = here - ray.xy / ray.z * reach;
   float grain = clamp(2.5 * max(length(dFdx(to)), length(dFdy(to))), mix(12., 1., drop), 32.);
   if (solid <= 0.) { color = vec4(0, 0, 0, dark); return; }
 
   vec3 glass = haze(to);
-  float polish = max(lift * smoothstep(13., 3., d), drop);           // frosted within, polished at the edge
-  if (polish > 0.) {
+  if (drop > 0.) {                                        // a drop is clear
     vec3 clear_ = vec3(0);
     for (int i = 0; i < 5; i++) {                         // a little farther for blue than for red
       vec3 bent = refract(vec3(0, 0, -1), round_, 1. / (1.47 + .015 * float(i)));
       clear_ += behind(here - bent.xy / bent.z * reach, grain) * max(vec3(1. - .5 * float(i), 1. - .5 * abs(float(i) - 2.), .5 * float(i) - 1.), vec3(0)) / vec3(1.5, 2., 1.5);
     }
-    glass = mix(glass, clear_, polish);
+    glass = mix(glass, clear_, drop);
   }
 
-  // The body: richer in color, and lifted off black, in the display's white. Lifted, it is lit by a lamp that it passes under as it comes forward.
-  vec2 lamp = vec2(mix(1.15, .16, lift) * slab.z, -130.) - (here - slab.xy);
-  float gray = dot(glass, LUMA) / dot(white, LUMA), lit = .04 + .1 * exp(-length(lamp) / 260.);
-  vec3 body = max(.957 * glass + mix(.144 - .284 * gray, (lit - .2 * gray) * (1. - polish) + .06 * drop, shine) * white, 0.);
-  // Bright things behind it dim only as far as the panel's quiet words need, for a contrast of 4.5 on its lighter parts too.
-  float most = max((light(white * quiet) + .05) / 5.45 - .05, .004);
-  body *= mix(1., pow(1. + pow(light(body) / most, 5.), -1. / 11.), lift * smoothstep(4., 8.5, d));
+  // The body: richer in color, and lifted off black, in the display's white. The numbers are measured from macOS's.
+  float gray = dot(glass, LUMA) / dot(white, LUMA);
+  vec3 body = max(.957 * glass + mix(.144 - .284 * gray, .06, drop) * white, 0.);
+  // Bright things behind it dim only as far as the panel's quiet words need, for a contrast of 4.5 on its lighter parts too. A deep red is so dark by itself
+  // that this would leave black: from there on it stays the glass it was, warmed like the rest of the display, and the words keep a contrast of 4.
+  float most = max((light(white * quiet) + .05) / 5.45 - .05, .018);
+  body *= mix(1., pow(1. + pow(light(body) / most, 5.), -1. / 11.), lift);
 
-  // The lamp on the rim, and its light on the way out at the other side.
-  float in_ = max(dot(out_, normalize(lamp)), 0.), through = max(-dot(out_, normalize(lamp + vec2(-90, 0))), 0.);
-  float glint = pow(in_, 7.) + .45 * pow(through, 9.);
-  body += white * exp(-pow((d - .6) / mix(.6, .7, shine), 2.)) * mix(.1, .13 + .75 * glint, shine);
-  body += white * shine * glint * .16 * exp(-d / 3.5);
+  // The line of light: a point wide, brightest at the top. On a drop it is a lamp's, that shines through to the other side.
+  float line = clamp((1. - d) / px + .5, 0., 1.), up = max(-out_.y, 0.), foot = max(out_.y, 0.);
+  vec2 lamp = normalize(vec2(1.15 * slab.z, -130.) - (here - slab.xy));
+  float glint = pow(max(dot(out_, lamp), 0.), 7.) + .45 * pow(max(-dot(out_, lamp), 0.), 9.);
+  body += white * line * mix(.09 + .14 * up * up + .07 * foot * foot, .1 + .7 * glint, drop);
   body += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255.;
   color = vec4(clamp(body, 0., 1.) * solid, solid + dark * (1. - solid));
 }`;

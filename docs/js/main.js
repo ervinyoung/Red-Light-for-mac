@@ -2,7 +2,8 @@
 
 import { film } from './film/film.js';
 import { compare } from './compare.js';
-import { evening } from './evening.js';
+import { more } from './more.js';
+import { room } from './room.js';
 import { whenNear, whenSeen } from './view.js';
 
 const $ = selector => document.querySelector(selector), tiles = $('.tiles');
@@ -13,7 +14,8 @@ whenNear(tiles, () => tiles.classList.add('near'));         // css/tiles.css hol
 compare($('.compare'));
 const keys = $('.keys');                                    // css/tiles.css steps their light down, and they rest after 2.8 s
 if (whenSeen(keys, () => { keys.classList.replace('waiting', 'seen'); return 2800; })) keys.classList.add('waiting');
-evening($('.evening'));
+room($('.room'));
+more($('.more'));
 
 /* Where the tiles swipe, the keyboard can scroll them too. */
 new ResizeObserver(() => {

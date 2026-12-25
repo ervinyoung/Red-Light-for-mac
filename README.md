@@ -2,7 +2,7 @@
   <img src="docs/img/icon.png" width="128" height="128" alt="Red Light app icon">
 </p>
 
-<h1 align="center">Red Light</h1>
+<h1 align="center">Red Light for Mac</h1>
 
 <p align="center">
   <b>There's more to your Mac than macOS lets on.</b><br>

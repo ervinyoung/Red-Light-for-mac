@@ -69,7 +69,7 @@ export function createPanel(host, scene, { frame, taken }) {
     const glass = glassAt(out, high), { words } = glass, point = lifted.width / WIDE;
     const place = onto(between(home, box(lifted), lift), WIDE, TALL);
     const corners = box({ ...glass.face, height: glass.face.width * TALL / WIDE }).map(corner => put(place, ...corner));
-    const legible = .84 + .16 * face.tone();               // how much of white the quiet words are, lifted; the app's own is too faint to read here
+    const legible = .74 + .26 * face.tone();               // how much of white the quiet words are, lifted; the app's own is too faint to read here
     root.style.transform = css(corners, WIDE * point, TALL * point);
     root.style.setProperty('--quiet-share', `${(100 * (.55 + (legible - .55) * lift)).toFixed(1)}%`);
     root.style.setProperty('--lift', lift.toFixed(4));

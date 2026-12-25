@@ -117,7 +117,7 @@ div.rl-item { padding-bottom: calc(1.5 * var(--u)); }
 
 /* Without WebGL, and for whoever asked for something plain. */
 .rl-panel:not(.glazed) {
-  --body: color-mix(in srgb, var(--white) 11%, #000);
+  --body: color-mix(in srgb, var(--white) 18%, #000);
   background: color-mix(in srgb, var(--body) calc(76% + 14% * var(--red)), transparent);
   -webkit-backdrop-filter: blur(calc(12 * var(--u))) saturate(1.5); backdrop-filter: blur(calc(12 * var(--u))) saturate(1.5);
   box-shadow: inset 0 0 0 .75px color-mix(in srgb, var(--white) 26%, transparent), 0 0 calc(1.5 * var(--u)) rgb(0 0 0 / .5),
