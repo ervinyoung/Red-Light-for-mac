@@ -1,15 +1,25 @@
 /** The tile with the top of the panel: as the room gets lighter, Red eases off by itself, and in the dark it comes back. */
 
 import { mix } from './math.js';
-import { colorThumb, colorTrack } from './panel/colors.js';
+import { colorPanel, colorThumb, colorTrack } from './panel/colors.js';
 import { GLANCE } from './panel/markup.js';
 import { RED } from './panel/scales.js';
-import { colorTile, glass, press, reword } from './tile.js';
+import { glass, press, reword } from './tile.js';
 import { ease, whenSeen } from './view.js';
+import { ink, warmth } from './warmth.js';
 
 /** What the app starts from at 2 AM in each kind of room. The tile rests in the dark one. */
 const ROOMS = [{ name: 'Dark', red: .9 }, { name: 'Dim', red: .45 }, { name: 'Lit', red: 0 }];
 const EASES = 2100, STAYS = [500, 900, 1400];             // ms: from room to room, for which the app takes its time, and by itself in each of them
+
+/** Red, 0 to 1, on all of a tile: on the panel and the words in it, and on its picture as css/tiles.css draws it. */
+function colorTile(tile, red) {
+  const { tint, green, blue } = warmth(red), white = [1, green, blue];
+  colorPanel(tile, red);
+  tile.style.setProperty('--tint', tint);
+  /* Browsers multiply in sRGB, where a Display P3 color has less blue than it says: the more blue there is, the more its numbers count as sRGB's. */
+  tile.style.setProperty('--light', `color-mix(in srgb, color(srgb ${white.join(' ')}) ${100 * blue}%, ${ink(white)})`);
+}
 
 /** Fills `tile`. A tap or a click takes it to the next room, and it goes through them once when it is first seen. */
 export function room(tile) {

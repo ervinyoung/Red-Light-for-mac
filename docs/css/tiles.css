@@ -27,11 +27,10 @@
    what it gives where a tile rests, 100% and, in the dark room, 90%. The display is a Mac's, so --light is in its own primaries, Display P3. */
 .full-red { --tint: .5; --light: rgb(255 45 0); }
 .room { --tint: .375; --light: rgb(255 66 0); }
-.true-color { --tint: 0; --light: #fff; }
 @supports (color: color(display-p3 1 1 1)) { .full-red { --light: color(display-p3 1 .175 0); } .room { --light: color(display-p3 1 .2578 0); } }
 /* Night Shift at its warmest: the color of 2,837 K. */
 .night-shift { --tint: 0; --light: rgb(255 178 99); }
-.night-shift, .full-red, .sky, .apps > i {
+.night-shift, .full-red, .sky {
   position: absolute; inset: -1px;
   background: #000;                                       /* where the picture ends a hair early, WebKit would show --light */
   background-image: linear-gradient(var(--light) 0 0), linear-gradient(rgb(128 128 128 / var(--tint)) 0 0), var(--scene);
@@ -69,8 +68,8 @@
 @keyframes lit { 0%, 14% { opacity: 1; } 22%, 36% { opacity: .41; } 44%, 100% { opacity: 0; } }
 @keyframes mid { 0%, 58% { opacity: 1; } 66%, 82% { opacity: .39; } 90%, 100% { opacity: 0; } }
 
-/* The two tiles that turn red: a picture, a piece of the app's glass over it, and a button that is all of the tile. The glass is clearer than
-   css/panel.css has it, for there is no text under it, and it answers the button. js/tile.js moves Red. */
+/* The next two tiles: a picture, a piece of the app's glass over it, and a button that is all of the tile. The glass is clearer than css/panel.css
+   has it, for there is no text under it, and it answers the button. */
 .room, .true-color { container-type: inline-size; background: #000; }
 .apps { position: absolute; inset: 0; isolation: isolate; }
 .tile .rl-panel { --lift: 0; --quiet-share: 88%; inset: auto var(--side) var(--side); width: auto; padding-bottom: calc(9 * var(--u)); transform-origin: 50% 50%; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1); }
@@ -97,35 +96,35 @@
 .room .rl-pill { --grip: 0; --long: calc(100cqw - 2 * var(--side) - 52 * var(--u)); --end: calc(11.5 * var(--u)); }
 @media (prefers-contrast: more) { .room-name { color: var(--white); } }
 
-/* 4. The apps that js/truecolor.js names in data-app, one in front and two behind it, over the colors of the one in front. Red is on each of these
-   pictures by itself: laid over all of them, WebKit would paint it as one flat color. */
-.apps { --from: 0 0; --size: 100% 100%; }
-.tv { --scene: url(../img/true-tv.webp); }
-.photoshop { --scene: url(../img/true-photoshop.webp); }
-.figma { --scene: url(../img/true-figma.webp); }
-.icon.tv { --scene: url(../img/app-tv.webp); }
-.icon.photoshop { --scene: url(../img/app-photoshop.webp); }
-.icon.figma { --scene: url(../img/app-figma.webp); }
-.apps > i:not(.icon) { opacity: 0; transition: opacity 0s .9s; }             /* one stays until the next has covered it */
-[data-app=TV] .tv:not(.icon), [data-app=Photoshop] .photoshop:not(.icon), [data-app=Figma] .figma:not(.icon), .true-color:not([data-app]) .figma:not(.icon) {
-  z-index: 1; opacity: 1; transition: opacity .9s ease-in-out;
+/* 4. The apps that js/truecolor.js names in data-app: one in front, three behind it, and all of them over the colors of the one in front. */
+.apps > i { position: absolute; background: var(--picture) center / 100% 100%; }
+.tv { --picture: url(../img/true-tv.webp); }
+.youtube { --picture: url(../img/true-youtube.webp); }
+.photoshop { --picture: url(../img/true-photoshop.webp); }
+.figma { --picture: url(../img/true-figma.webp); }
+.icon.tv { --picture: url(../img/app-tv.webp); }
+.icon.youtube { --picture: url(../img/app-youtube.webp); }
+.icon.photoshop { --picture: url(../img/app-photoshop.webp); }
+.icon.figma { --picture: url(../img/app-figma.webp); }
+.apps > i:not(.icon) { inset: -1px; opacity: 0; transition: opacity 0s .9s; }             /* one stays until the next has covered it */
+[data-app=TV] .tv, [data-app=YouTube] .youtube, [data-app=Photoshop] .photoshop, [data-app=Figma] .figma, .true-color:not([data-app]) .figma {
+  &:not(.icon) { z-index: 1; opacity: 1; transition: opacity .9s ease-in-out; }
 }
-/* The seats. On the way, z-index goes along: the two that trade the front pass each other halfway, where they hardly touch, and the third goes behind them.
-   An icon's mask is a hair smaller than its picture, or the black under the picture would show along the edge. */
+/* The seats. On the way, z-index goes along, so that who leaves the front passes behind who comes. */
 .apps > .icon {
-  --wide: min(var(--height) * .533, 86cqw); inset: 43% auto auto 50%; width: var(--wide); height: var(--wide); margin: calc(var(--wide) / -2);
-  -webkit-mask: var(--scene) center / 99% 99%; mask: var(--scene) center / 99% 99%; transition: transform .85s cubic-bezier(.5, .05, .2, 1.12), z-index .85s;
+  --wide: min(var(--height) * .533, 86cqw); left: 50%; top: 43%; width: var(--wide); height: var(--wide); margin: calc(var(--wide) / -2);
+  transition: transform .85s cubic-bezier(.5, .05, .2, 1.12), z-index .85s;
 }
 [data-seat=front] { z-index: 12; }
-[data-seat=next] { z-index: 3; transform: translate(30.5%, -52%) scale(.62); }
-[data-seat=last] { z-index: 2; transform: translate(-30.5%, 49.5%) scale(.62); }
+[data-seat=next] { z-index: 4; transform: translate(29%, -53%) scale(.62); }
+[data-seat=then] { z-index: 3; transform: translate(32%, 45%) scale(.5); }
+[data-seat=last] { z-index: 2; transform: translate(-28%, 51%) scale(.6); }
 .true-color .rl-panel {
   --u: clamp(1px, .405cqw, 1.35px); --side: 20px; inset: auto auto var(--side) 50%; transform: translateX(-50%); transform-origin: 0 50%;
-  padding: calc(6 * var(--u)); padding-right: calc(17 * var(--u)); border-radius: 99px; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1), opacity .35s;
+  padding: calc(6 * var(--u)); padding-right: calc(17 * var(--u)); border-radius: 99px;
 }
 .true-color .rl-item { height: auto; }
 .rl-item:not(.video) > svg + svg, .rl-item.video > svg:first-child { display: none; }
-.true-color.waiting .rl-panel { opacity: 0; scale: .86; }
 
 @media (min-width: 735px) and (max-width: 1279px) { .display { --at: 186px; } }
 @media (prefers-reduced-motion: reduce) { .line::after, .tile .rl-panel { transition: none; } .apps > i { transition: none !important; } .keys.seen .lit, .keys.seen .mid { animation: none; } }

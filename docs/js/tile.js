@@ -1,17 +1,6 @@
-/** What the two tiles that turn red share: their colors, their words and their button. */
+/** What the two tiles with a piece of Red Light's panel share: its glass, their words and their button. */
 
-import { colorPanel } from './panel/colors.js';
 import { calm } from './view.js';
-import { ink, warmth } from './warmth.js';
-
-/** Red, 0 to 1, on all of a tile: on the panel and the words in it, and on its picture as css/tiles.css draws it. */
-export function colorTile(tile, red) {
-  const { tint, green, blue } = warmth(red), white = [1, green, blue];
-  colorPanel(tile, red);
-  tile.style.setProperty('--tint', tint);
-  /* Browsers multiply in sRGB, where a Display P3 color has less blue than it says: the more blue there is, the more its numbers count as sRGB's. */
-  tile.style.setProperty('--light', `color-mix(in srgb, color(srgb ${white.join(' ')}) ${100 * blue}%, ${ink(white)})`);
-}
 
 /** Fades `elements` out, has `change` give them their new words, and fades them in. */
 export function reword(elements, change) {
