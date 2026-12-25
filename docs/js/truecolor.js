@@ -13,12 +13,11 @@ const STAYS = 1600;                                       // ms for which each s
 /** Fills `tile`. A tap or a click takes it to the next app, and it goes through them once when it is first seen. */
 export function trueColor(tile) {
   const panel = glass(TRUE_COLOR), button = press(() => { taken = true; stop(); go(); });
-  const row = panel.firstElementChild, name = row.querySelector('span'), marks = row.querySelectorAll('svg'), icons = tile.querySelectorAll('.icon');
+  const row = panel.firstElementChild, name = row.querySelector('span'), marks = row.querySelectorAll('svg'), icons = tile.querySelectorAll('i');
   let at, taken = false, stop = () => {};                 // `taken` by the visitor's hand: then it doesn't play
 
   function seat(app) {
     at = app;
-    tile.dataset.app = APPS[at].name;
     icons.forEach((icon, i) => { icon.dataset.seat = SEATS[(i - at + APPS.length) % APPS.length]; });
   }
   function say() {

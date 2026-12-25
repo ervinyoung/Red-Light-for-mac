@@ -88,7 +88,8 @@
 
 /* The next two tiles: a picture, a piece of the app's glass over it, and a button that is all of the tile. The glass is clearer than css/panel.css
    has it, for there is no text under it, and it answers the button. */
-.room, .true-color { container-type: inline-size; background: #000; }
+.room, .true-color { container-type: inline-size; }
+.room { background: #000; }
 .apps { position: absolute; inset: 0; isolation: isolate; }
 .tile .rl-panel { --lift: 0; --quiet-share: 88%; inset: auto var(--side) var(--side); width: auto; padding-bottom: calc(9 * var(--u)); transform-origin: 50% 50%; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1); }
 @media not ((prefers-reduced-transparency: reduce) or (prefers-contrast: more)) {
@@ -114,24 +115,18 @@
 .room .rl-pill { --grip: 0; --long: calc(100cqw - 2 * var(--side) - 52 * var(--u)); --end: calc(11.5 * var(--u)); }
 @media (prefers-contrast: more) { .room-name { color: var(--white); } }
 
-/* 4. The apps that js/truecolor.js names in data-app: one in front, three behind it, and all of them over the colors of the one in front. */
-.apps > i { position: absolute; background: var(--picture) center / 100% 100%; }
-.tv { --picture: url(../img/true-tv.webp); }
-.youtube { --picture: url(../img/true-youtube.webp); }
-.photoshop { --picture: url(../img/true-photoshop.webp); }
-.figma { --picture: url(../img/true-figma.webp); }
-.icon.tv { --picture: url(../img/app-tv.webp); }
-.icon.youtube { --picture: url(../img/app-youtube.webp); }
-.icon.photoshop { --picture: url(../img/app-photoshop.webp); }
-.icon.figma { --picture: url(../img/app-figma.webp); }
-.apps > i:not(.icon) { inset: -1px; opacity: 0; transition: opacity 0s .9s; }             /* one stays until the next has covered it */
-[data-app=TV] .tv, [data-app=YouTube] .youtube, [data-app=Photoshop] .photoshop, [data-app=Figma] .figma, .true-color:not([data-app]) .figma {
-  &:not(.icon) { z-index: 1; opacity: 1; transition: opacity .9s ease-in-out; }
-}
+/* 4. The apps that js/truecolor.js brings to the front in turn, one before the other three. Behind them is black, so that all the color is theirs, and
+   deeper than the black of TV's icon. A hairline keeps the tile's shape on the page's own black. */
+.true-color { background: linear-gradient(#131315, #050506); }
+.apps::before { content: ""; position: absolute; inset: 0; border-radius: 28px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08), inset 0 1px rgb(255 255 255 / .06); }
+.tv { --icon: url(../img/app-tv.webp); }
+.youtube { --icon: url(../img/app-youtube.webp); }
+.photoshop { --icon: url(../img/app-photoshop.webp); }
+.figma { --icon: url(../img/app-figma.webp); }
 /* The seats. On the way, z-index goes along, so that who leaves the front passes behind who comes. */
-.apps > .icon {
-  --wide: min(var(--height) * .533, 86cqw); left: 50%; top: 43%; width: var(--wide); height: var(--wide); margin: calc(var(--wide) / -2);
-  transition: transform .85s cubic-bezier(.5, .05, .2, 1.12), z-index .85s;
+.apps > i {
+  --wide: min(var(--height) * .533, 86cqw); position: absolute; left: 50%; top: 43%; width: var(--wide); height: var(--wide); margin: calc(var(--wide) / -2);
+  background: var(--icon) center / 100% 100%; transition: transform .85s cubic-bezier(.5, .05, .2, 1.12), z-index .85s;
 }
 [data-seat=front] { z-index: 12; }
 [data-seat=next] { z-index: 4; transform: translate(29%, -53%) scale(.62); }
@@ -152,5 +147,5 @@
 .rl-item:not(.video) > svg + svg, .rl-item.video > svg:first-child { display: none; }
 
 @media (max-width: 734px) { .display { --at: 142px; } }
-@media (prefers-reduced-motion: reduce) { .line::after, .tile .rl-panel { transition: none; } .apps > i { transition: none !important; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .line::after, .tile .rl-panel { transition: none; } .apps > i { transition: none; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
 @media print { .tiles { flex-wrap: wrap; overflow: visible; } .tiles p { animation: none; } .turn { display: none; } .tiles li { break-inside: avoid; } .tile i { print-color-adjust: exact; } }
