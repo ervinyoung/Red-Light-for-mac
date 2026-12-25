@@ -13,7 +13,9 @@ const EASES = 2100, STAYS = [500, 900, 1400];             // ms: from room to ro
 
 /** Fills `tile`. A tap or a click takes it to the next room, and it goes through them once when it is first seen. */
 export function room(tile) {
-  const panel = document.createElement('div'), button = document.createElement('button');
+  const header = document.createElement('div'), panel = document.createElement('div'), button = document.createElement('button');
+  header.className = 'room-name';
+  header.ariaHidden = true;                               // the button says it
   panel.className = 'rl-panel';
   panel.inert = true;
   panel.innerHTML = GLANCE;
@@ -23,11 +25,11 @@ export function room(tile) {
 
   let at = 0, place, taken = false, stop = () => {};      // `taken` by the visitor's hand: then it doesn't play
 
-  /** Red, by its thumb's place: on the panel, and on the clouds as css/tiles.css draws them. */
+  /** Red, by its thumb's place: on the header and the panel, and on the clouds as css/tiles.css draws them. */
   function show(to) {
     place = to;
     const value = RED.value(place), { tint, green, blue } = warmth(value), white = [1, green, blue];
-    colorPanel(panel, value);
+    colorPanel(tile, value);
     colorTrack(red, RED, value);
     colorThumb(red, RED, place, value);
     red.style.setProperty('--p', place / RED.top);
@@ -38,13 +40,15 @@ export function room(tile) {
   }
   function say() {
     const { name, red } = ROOMS[at];
+    header.textContent = `${name} room`;
     subtitle.textContent = `Night · ${name} room`;
     button.ariaLabel = `${name} room, Red ${RED.spoken(RED.place(red))}. Change the room’s light.`;
   }
   /** Into the next room: the words say so at once, Red follows, and then `next` happens. */
   function go(next = () => {}) {
     at = (at + 1) % ROOMS.length;
-    const fade = (keyframes, duration) => subtitle.animate(keyframes, { duration: calm.matches ? 0 : duration, easing: 'ease-in-out', fill: 'forwards' });
+    const fade = (keyframes, duration) => [header, subtitle].map(words =>
+      words.animate(keyframes, { duration: calm.matches ? 0 : duration, easing: 'ease-in-out', fill: 'forwards' }))[0];
     fade({ opacity: 0, filter: 'blur(3px)' }, 180).onfinish = () => { say(); fade({ opacity: 1, filter: 'blur(0)' }, 320); };
     const from = place, to = RED.place(ROOMS[at].red);
     stop = ease(EASES, t => { show(mix(from, to, t)); if (t === 1) next(); });
@@ -53,7 +57,7 @@ export function room(tile) {
   button.addEventListener('click', () => { taken = true; stop(); go(); });
   show(RED.place(ROOMS[at].red));
   say();
-  tile.append(panel, button);
+  tile.append(header, panel, button);
 
   whenSeen(tile, () => {
     if (taken) return 0;

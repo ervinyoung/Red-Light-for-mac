@@ -68,12 +68,17 @@
 @keyframes lit { 0%, 14% { opacity: 1; } 22%, 36% { opacity: .41; } 44%, 100% { opacity: 0; } }
 @keyframes mid { 0%, 58% { opacity: 1; } 66%, 82% { opacity: .39; } 90%, 100% { opacity: 0; } }
 
-/* 3. The top of Red Light's panel over the desktop's clouds. js/room.js fills it, and moves Red with the room. */
+/* 3. The top of Red Light's panel over the desktop's clouds, under the room's name. js/room.js fills them, and moves Red with the room. */
 .room { container-type: inline-size; background: #000; }
 .sky { --scene: url(../img/clouds.webp); --from: 60% 20%; --size: cover; }
+.room > * { --u: clamp(1.16px, .405cqw, 1.45px); --side: 20px; }
+/* In line with the panel's words, and see-through. */
+.room-name {
+  position: absolute; left: calc(var(--side) + 12 * var(--u)); top: calc(var(--side) + 5 * var(--u));
+  font-size: calc(24 * var(--u)); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; color: color-mix(in srgb, var(--white) 58%, transparent);
+}
 .room .rl-panel {
-  --u: clamp(1.16px, .405cqw, 1.45px); --side: 20px; --lift: 0; --quiet-share: 88%;
-  inset: auto var(--side) var(--side); width: auto; padding-bottom: calc(9 * var(--u)); transform-origin: 50% 50%; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1);
+  --lift: 0; --quiet-share: 88%; inset: auto var(--side) var(--side); width: auto; padding-bottom: calc(9 * var(--u)); transform-origin: 50% 50%; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1);
 }
 .room .rl-pill { --grip: 0; --long: calc(100cqw - 2 * var(--side) - 52 * var(--u)); --end: calc(11.5 * var(--u)); }
 /* Clearer glass than css/panel.css has, for there is no text under it. */
@@ -84,6 +89,7 @@
       inset 0 -1px .5px color-mix(in srgb, var(--white) 12%, transparent), 0 0 0 .5px rgb(0 0 0 / .35), 0 18px 50px rgb(0 0 0 / .4);
   }
 }
+@media (prefers-contrast: more) { .room-name { color: var(--white); } }
 /* All of the tile is a button, and the panel answers it. */
 @media (hover: hover) { .room:has(> button:hover) .rl-panel { scale: 1.02; } }
 .room:has(> button:active) .rl-panel { scale: .985; }
