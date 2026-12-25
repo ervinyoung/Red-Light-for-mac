@@ -1,0 +1,55 @@
+/* The opening. Without scripts, or where the film can't play, it is the headline and a still. */
+.film { padding-top: 40px; text-align: center; }
+.film h1 { width: min(var(--content), 12em); margin-inline: auto; }
+.still img { width: min(100%, 1100px, max(480px, 115vh - 330px)); height: auto; margin: 32px auto 0; }
+
+/* The film has the first screen to itself. --screen is the room there, and --high how much of it the film takes: no more than the open Mac needs, and it
+   stands in the middle. On a phone the panel goes above the Mac: with the button under it that takes 612px, all that Safari leaves under the bar on a phone of
+   390 x 844, and a shorter screen gets a higher stage.
+   --front is how wide the Mac's front edge is and --below the black under its foot; js/film/layout.js reads both from the stage's padding. In widths of that
+   edge the open Mac is --mac-open high and the shut one --mac-shut, as mac.css says; the black above the lid is .031, and with the panel above it the Mac
+   is --both high. The button has its place beside the Mac, where the black under the foot is .045, or 80px under the foot. */
+.plays .still { display: none; }
+.plays .film {
+  --screen: calc(100svh - var(--bar) - var(--flow, 0px));
+  --both: (var(--mac-open) + .784);
+  --high: clamp(max(380px, min(389px + 62.1vw, 612px, 1863px - 258vw)), var(--screen), max(80px + 92vw * (var(--mac-open) + .031), 2488px - 353vw));
+  --beside: min(var(--high) / (var(--mac-open) + .076), var(--content) - 120px, 87.5cqw - 120px);
+  --over: (var(--high) - 80px) / (var(--mac-open) + .031);
+  --front: min(92cqw, max(var(--beside), var(--over)), (var(--high) - 84px) / var(--both) + 3 * max(0px, 100cqw - 475px));
+  --below: min(var(--high) - (var(--mac-open) + .031) * var(--front), max(80px, var(--high) / 2 + 38px - var(--both) / 2 * var(--front)));
+  position: relative; container-type: inline-size; margin-block: max(0px, (var(--screen) - var(--high)) / 2);
+}
+.stage { position: relative; height: var(--high); padding: 0 calc((100cqw - var(--front)) / 2) var(--below); }
+.stage canvas { position: absolute; }
+/* The words lie in the black above the shut Mac, behind it: the lid rises in front of them. Of a stage much higher than the screen, as when the page is
+   zoomed to 400%, they have only the black that is in the first screen. They are as wide as the shut lid's far edge. */
+@media (prefers-reduced-motion: no-preference) {
+  .plays .film { padding: 0; height: var(--high); }
+  .plays .film h1 {
+    --black: min(var(--high) - var(--below) - var(--mac-shut) * var(--front), var(--screen));
+    position: absolute; inset-inline: 0; display: grid; place-content: center; min-height: var(--black);
+    padding-bottom: calc(.06 * var(--black)); font-size: clamp(40px, .083 * var(--front), 104px);
+  }
+}
+/* Without motion the Mac is open under them. Its room is there before it is, or the page would jump. */
+@media (prefers-reduced-motion: reduce) {
+  .plays .film { --flow: (60px + 2.125 * var(--headline)); display: grid; grid-template-rows: auto var(--high); row-gap: 20px; }
+  .film-button { display: none; }
+}
+
+.film-button {
+  position: absolute; right: var(--side); bottom: 28px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; opacity: var(--there);
+  --mark: .8; color: #fff; background: rgb(66 66 69 / .7); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); transition: scale .15s ease-out;
+}
+.film-button:focus-visible { opacity: 1; }
+.film-button::after { content: ""; position: absolute; inset: -4px; }      /* a finger's worth of target */
+.film-button svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.film-button g { opacity: 0; transition: opacity .2s; }
+.film-button[data-shows=pause] [data-icon=pause], .film-button[data-shows=play] [data-icon=play], .film-button[data-shows=replay] [data-icon=replay] { opacity: var(--mark); }
+.film-button:active { --mark: 1; scale: .94; }
+@media (hover: hover) { .film-button:hover { --mark: 1; } }
+@media (prefers-reduced-transparency: reduce) { .film-button { background: #424245; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { .film-button { --mark: 1; background: #000; box-shadow: 0 0 0 1px #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* On paper the words stand above the Mac: the film may have faded them out. */
+@media print { .plays .film { height: auto; } .plays .film h1 { position: static; min-height: 0; opacity: 1 !important; } }

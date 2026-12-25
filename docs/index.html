@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Light: for your Mac after dark</title>
+<meta name="description" content="Red Light takes your Mac’s screen past Night Shift, all the way to red, and its keyboard darker than macOS’s dimmest. For Mac with Apple silicon.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Red Light: for your Mac after dark">
+<meta property="og:description" content="Your screen goes past Night Shift, all the way to red. Your keyboard goes darker than macOS’s dimmest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ervinyoung.github.io/Red-Light-for-mac/">
+<meta property="og:image" content="https://ervinyoung.github.io/Red-Light-for-mac/img/social.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="There’s more to your Mac than macOS lets on. Under the words, an open MacBook Pro in the dark: its screen is deep red, its keys are barely lit, and Red Light’s panel is in front of it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ervinyoung.github.io/Red-Light-for-mac/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/mac.css">
+<link rel="stylesheet" href="css/film.css">
+<link rel="stylesheet" href="css/panel.css">
+<link rel="stylesheet" href="css/tiles.css">
+<!-- Every module, asked for at once, so that the film can ask for its pictures as soon as it can. Those aren't preloaded: Chrome 156 fails a
+     fetch() that meets its own preload halfway, and Safari loads the picture twice. -->
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/film/film.js">
+<link rel="modulepreload" href="js/film/layout.js">
+<link rel="modulepreload" href="js/film/score.js">
+<link rel="modulepreload" href="js/film/button.js">
+<link rel="modulepreload" href="js/mac/gl.js">
+<link rel="modulepreload" href="js/mac/lid.js">
+<link rel="modulepreload" href="js/mac/mac.js">
+<link rel="modulepreload" href="js/mac/model.js">
+<link rel="modulepreload" href="js/mac/painter.js">
+<link rel="modulepreload" href="js/mac/shaders.js">
+<link rel="modulepreload" href="js/mac/stage.js">
+<link rel="modulepreload" href="js/panel/createPanel.js">
+<link rel="modulepreload" href="js/panel/face.js">
+<link rel="modulepreload" href="js/panel/gl.js">
+<link rel="modulepreload" href="js/panel/journey.js">
+<link rel="modulepreload" href="js/panel/markup.js">
+<link rel="modulepreload" href="js/panel/place.js">
+<link rel="modulepreload" href="js/panel/scales.js">
+<link rel="modulepreload" href="js/panel/scenery.js">
+<link rel="modulepreload" href="js/panel/slab.js">
+<link rel="modulepreload" href="js/panel/slider.js">
+<link rel="modulepreload" href="js/panel/spring.js">
+<link rel="modulepreload" href="js/desktop.js">
+<link rel="modulepreload" href="js/gl.js">
+<link rel="modulepreload" href="js/math.js">
+<link rel="modulepreload" href="js/warmth.js">
+<link rel="modulepreload" href="js/compare.js">
+<link rel="modulepreload" href="js/drag.js">
+<link rel="modulepreload" href="js/evening.js">
+<link rel="modulepreload" href="js/view.js">
+<!-- The film takes the first screen, if the browser has color-mix, the newest thing it needs. Without scripts, or if they can't be had or don't fit
+     each other, as just after an update, the headline and a still stand there. -->
+<script>if (CSS.supports('color: color-mix(in srgb, red, red)')) document.documentElement.classList.add('plays')</script>
+<script type="module">import('./js/main.js').catch(error => { document.documentElement.classList.remove('plays'); throw error; })</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wide">
+    <span class="bar-name">Red Light</span>
+    <span class="pill soon">Coming soon</span>
+  </div>
+</header>
+
+<main>
+  <section class="film" aria-labelledby="film">
+    <h1 class="headline" id="film">There’s more to your&nbsp;Mac than macOS&nbsp;lets&nbsp;on.</h1>
+    <picture class="still">
+      <source media="(max-width: 734px)" srcset="img/still-phone.webp" width="880" height="1360">
+      <img src="img/still.webp" width="2000" height="1744" loading="lazy" alt="Red Light’s panel in front of an open MacBook Pro. The Mac’s screen is deep red and its keys are barely lit.">
+    </picture>
+  </section>
+
+  <section class="feature" aria-labelledby="feature">
+    <div class="wide words">
+      <img src="img/icon-small.webp" width="52" height="52" alt="">
+      <p class="name">Red Light</p>
+      <h2 class="headline" id="feature">Redder screen.<br>Darker keys.</h2>
+      <p class="intro">Your Mac could always do this.<br><strong>Red Light gives you the controls,</strong> then sets them for you.</p>
+    </div>
+
+    <ul class="tiles" role="list" aria-label="Features">
+      <li class="tile-wide">
+        <div class="tile compare">
+          <div class="display">
+            <i class="night-shift"></i><i class="full-red"></i>
+            <div class="line"></div>
+          </div>
+        </div>
+        <p><strong>Night Shift stops at orange.</strong> Red&nbsp;Light goes all the&nbsp;way&nbsp;to&nbsp;red.</p>
+      </li>
+      <li>
+        <div class="tile keys">
+          <img src="img/keys.webp" width="800" height="1148" loading="lazy" alt="Close-up of a Mac’s keys, faintly lit from below.">
+          <img class="mid" src="img/keys-mid.webp" width="800" height="1148" loading="lazy" alt="">
+          <img class="lit" src="img/keys-lit.webp" width="800" height="1148" loading="lazy" alt="">
+        </div>
+        <p><strong>Dimmer than macOS’s dimmest.</strong><br>Down to 1/27 the&nbsp;light.</p>
+      </li>
+      <li>
+        <div class="tile evening"><i></i><time datetime="23:00">11:00 PM</time></div>
+        <p><strong>Runs itself.</strong> Fades&nbsp;in&nbsp;at&nbsp;sunset. Learns&nbsp;from&nbsp;you.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="close" aria-labelledby="close">
+    <div class="wide words">
+      <img src="img/icon-small.webp" width="52" height="52" alt="">
+      <h2 class="headline" id="close">Tonight, turn it on.</h2>
+      <span class="pill large soon">Coming soon</span>
+      <p class="needs">Apple silicon, macOS 26 or later.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wide">
+    <p>Keyboard light and learning need a&nbsp;MacBook. Night&nbsp;Shift is simulated from 2,837&nbsp;K, <a href="https://doi.org/10.1177/1477153517748189">measured on an&nbsp;iPad</a>. Red&nbsp;Light is not a medical&nbsp;device and is not affiliated with&nbsp;Apple. Mac, MacBook, macOS and Night&nbsp;Shift are trademarks of Apple&nbsp;Inc., registered in the U.S.&nbsp;and other&nbsp;countries.</p>
+    <nav aria-label="More"><a href="https://github.com/ervinyoung/Red-Light-for-mac">GitHub</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>

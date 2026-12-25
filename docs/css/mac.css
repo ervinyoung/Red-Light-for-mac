@@ -1,0 +1,2 @@
+/* How high the Mac is, in widths of its front edge: open, and shut. Written by tools/film/mac/pack.py. */
+:root { --mac-open: 0.866; --mac-shut: 0.274; }

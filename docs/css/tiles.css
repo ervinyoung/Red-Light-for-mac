@@ -1,0 +1,79 @@
+/* The three tiles and their captions. On a desktop they share a row; under 1100 px they swipe, and on paper they wrap. */
+.tiles { --gap: 20px; --height: clamp(440px, var(--content) * .36, 490px); display: grid; grid-template-columns: 1.87fr repeat(2, minmax(276px, 1fr)); gap: var(--gap); width: var(--content); margin: clamp(56px, 6vw, 96px) auto 0; padding: 0; list-style: none; }
+/* clip-path, not overflow: where a tile ends between two pixels, overflow lets WebKit show a line of the plain picture. For the same reason what is inside bleeds a little. */
+.tile { position: relative; height: var(--height); clip-path: inset(0 round 28px); background: var(--tile); }
+/* Where the film plays, its pictures load first: js/main.js says when the tiles are near. */
+.plays .tiles:not(.near) i { background: none; }
+.plays .tiles:not(.near) img { display: none; }
+.tiles p { max-width: 27em; margin-top: 32px; padding-left: 15px; font-size: clamp(17px, 13px + .28vw, 20px); color: var(--gray); text-wrap: pretty; }
+
+@media (max-width: 1099px), print {
+  /* touch-action once more: Safari doesn't hand html's on to what scrolls by itself. */
+  .tiles { display: flex; width: auto; overflow-x: auto; touch-action: manipulation; margin-top: 44px; padding: 12px var(--side); scroll-padding-inline: var(--side); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; outline-offset: -3px; }
+  .tiles::-webkit-scrollbar { display: none; }
+  .tiles:has(.held) { overflow-x: hidden; }                /* while a finger has the line: Safari takes a drag that drifts for a swipe of the row */
+  .tiles li { flex: 0 0 300px; scroll-snap-align: start; }
+  .tiles .tile-wide { flex-basis: 560px; }
+  .tiles p { margin-top: 24px; }
+}
+/* On a phone each stop of the row shows one tile: the first on the page's left edge, the last on its right, the middle one between them. The 58px are the
+   page's edge, the gap, and 14px of the next tile: less than the 15px that a caption keeps clear on both sides, so none of its letters is cut. */
+@media (max-width: 734px) {
+  .tiles li, .tiles .tile-wide { flex-basis: min(400px, 100vw - 58px); scroll-snap-align: center; }
+  .tiles p { padding-right: 15px; }
+}
+
+/* What Red does to a picture, --scene: its colors go to gray by --tint, then the display's white is --light. js/warmth.js knows the curve; here is
+   what it gives where a tile rests, 100% and, at 11:00 PM, 90%. The display is a Mac's, so --light is in its own primaries, Display P3. */
+.full-red { --tint: .5; --light: rgb(255 45 0); }
+.evening { --red: .9; --tint: .375; --light: rgb(255 66 0); }
+@supports (color: color(display-p3 1 1 1)) { .full-red { --light: color(display-p3 1 .175 0); } .evening { --light: color(display-p3 1 .2578 0); } }
+/* Night Shift at its warmest: the color of 2,837 K. */
+.night-shift { --tint: 0; --light: rgb(255 178 99); }
+.night-shift, .full-red, .evening i {
+  position: absolute; inset: -1px;
+  background: #000;                                       /* where the picture ends a hair early, WebKit would show --light */
+  background-image: linear-gradient(var(--light) 0 0), linear-gradient(rgb(128 128 128 / var(--tint)) 0 0), var(--scene);
+  background-position: var(--from); background-size: var(--size); background-repeat: no-repeat;
+  background-blend-mode: multiply, saturation, normal;
+}
+
+/* 1. A display cropped by its tile: Night Shift left of the line, --at, and Red Light right of it. js/compare.js moves the line from where it rests here.
+   One pixel of the picture is one pixel of a Retina screen, so its text is as sharp as on the Mac: a taller tile sets the display further in, by --in.
+   At that size a millimeter of the Mac is 4.9px. Its black glass is 16px wide, then come 4px of rubber and the edge of the lid.
+   These follow tools/film/mac/Mac.swift by hand. The glass is the background, for WebKit draws a line where two borders meet. */
+.display { --at: 186px; --in: calc(var(--height) - 401px); container-type: size; --scene: url(../img/desktop.webp); --from: 0 0; --size: 600px; position: absolute; inset: var(--in) -2px -2px var(--in); background: #000 border-box; border: solid transparent; border-width: 16px 0 0 16px; border-top-left-radius: 46px; box-shadow: 0 0 0 4px #0a0a0b, 0 0 0 5.5px #1a1a1c, 0 0 0 6.5px #48484a, 0 24px 60px rgb(0 0 0 / .5); overflow: hidden; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.night-shift { border-top-left-radius: 31px; }
+/* A Mac's corners are no circles, they are eased: those of the glass by a power of 2.42, those of the display by 2.72. */
+@supports (corner-shape: superellipse(1)) {
+  .display { border-top-left-radius: 54px; corner-top-left-shape: superellipse(log(2.42, 2)); }
+  .night-shift { border-top-left-radius: 40px; corner-top-left-shape: superellipse(log(2.72, 2)); }
+}
+.full-red { clip-path: inset(0 0 0 calc(var(--at) + 1px)); }
+.line { position: absolute; inset-block: 0; left: -22px; width: 44px; translate: var(--at); touch-action: pan-y pinch-zoom; outline: none; }
+.line::before { content: ""; position: absolute; inset-block: 0; left: 21px; width: 2px; background: #fff; }
+.line::after { content: ""; position: absolute; left: 19px; top: calc(50% - 22px); width: 6px; height: 44px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .3), 0 1px 6px rgb(0 0 0 / .35); transition: scale .2s ease-out; }
+@media (hover: hover) { .display:hover .line::after { scale: 1.15 1.04; } }
+.display.held .line::after { scale: 1.3 1.08; }
+.line:focus-visible::after { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* 2. The same keys three times: at macOS's dimmest backlight (.lit), at 17% of its light (.mid), and at 1/27, where they rest.
+   Fades between the pictures make the two levels in between, 39% and 7%. */
+.keys { background: #111; }
+.keys img { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); object-fit: cover; object-position: 20% 50%; }
+.keys .lit, .keys .mid { opacity: 0; }
+.keys.waiting .lit { opacity: 1; }
+.keys.seen .lit { animation: lit 3.2s ease-in-out both; }
+.keys.seen .mid { animation: mid 3.2s ease-in-out both; }
+@keyframes lit { 0%, 14% { opacity: 1; } 22%, 36% { opacity: .41; } 44%, 100% { opacity: 0; } }
+@keyframes mid { 0%, 58% { opacity: 1; } 66%, 82% { opacity: .39; } 90%, 100% { opacity: 0; } }
+
+/* 3. The evening. js/evening.js runs its clock and its red. */
+.evening { --scene: url(../img/clouds.webp); --from: 62% 0; --size: cover; container-type: inline-size; background: #222; }
+.evening i::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 62% at 10% 0, rgb(0 0 0 / calc(var(--red) * .76)) 22%, transparent); }   /* night falls: 4.5:1 under the clock */
+.evening time { position: absolute; left: 26px; top: 26px; font-size: 12.5cqw; line-height: 1; letter-spacing: -.03em; color: var(--light); }
+.evening time.running { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 734px) { .display { --at: 142px; } }
+@media (prefers-reduced-motion: reduce) { .line::after { transition: none; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
+@media print { .tiles { flex-wrap: wrap; } .tiles li { break-inside: avoid; } .tile i { print-color-adjust: exact; } .evening i::after { display: none; } }   /* WebKit prints that gradient as plain black */

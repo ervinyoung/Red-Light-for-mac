@@ -1,0 +1,133 @@
+/* The app's panel. Every size on it is the app's own, in points, times --u. js/panel/createPanel.js sets --u, --lift, and --quiet-share, how
+   much of white the quiet words are. js/panel/face.js sets --white, what the display makes of white, --red, --accent, and a track's colors. */
+.rl-glass { position: absolute; pointer-events: none; }
+.rl-panel {
+  --loud: color-mix(in srgb, var(--white) calc(88% + 12% * var(--lift)), transparent);
+  --quiet: color-mix(in srgb, var(--white) var(--quiet-share), transparent);
+  position: absolute; left: 0; top: 0; transform-origin: 0 0; width: calc(303 * var(--u)); padding: calc(5 * var(--u)) calc(12 * var(--u)) 0;
+  border-radius: calc(17 * var(--u)); font: 400 calc(13 * var(--u)) / 1.2 -apple-system, system-ui, sans-serif; color: var(--loud);
+  white-space: nowrap; cursor: default; user-select: none; -webkit-user-select: none;
+}
+.rl-panel button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: inherit; cursor: inherit; }
+.rl-panel [hidden] { display: none; }
+.rl-panel svg { display: block; flex: none; width: calc(18 * var(--u)); height: calc(18 * var(--u)); overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.08; stroke-linecap: round; }
+
+/* Its lines. */
+.rl-title, .rl-subtitle, .rl-header, .rl-item, .rl-row { position: relative; display: flex; align-items: center; }
+.rl-title { justify-content: space-between; height: calc(32 * var(--u)); font-weight: 700; color: var(--white); }
+.rl-subtitle { height: calc(21.5 * var(--u)); padding-bottom: calc(4.2 * var(--u)); font-size: calc(11 * var(--u)); color: var(--quiet); }
+.rl-header { height: calc(29 * var(--u)); padding-top: calc(7.8 * var(--u)); font-size: calc(11 * var(--u)); font-weight: 600; color: var(--quiet); }
+.rl-row { gap: calc(10 * var(--u)); height: calc(32 * var(--u)); }
+.rl-panel .rl-item { gap: calc(9.4 * var(--u)); width: 100%; height: calc(32 * var(--u)); }
+.rl-item > svg {
+  width: calc(26 * var(--u)); height: calc(26 * var(--u)); padding: calc(4.7 * var(--u)); border-radius: 50%;
+  color: var(--quiet); background: color-mix(in srgb, var(--white) 14%, transparent); transition: background-color .25s;
+}
+button.rl-item:active > svg { background: color-mix(in srgb, var(--white) 30%, transparent); transition: none; }
+div.rl-item { padding-bottom: calc(1.5 * var(--u)); }
+.rl-rule { height: calc(1 * var(--u)); background: color-mix(in srgb, var(--white) 10%, transparent); }
+.rl-end { margin-top: calc(5.5 * var(--u)); }
+.rl-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .32s cubic-bezier(.3, .7, .1, 1), opacity .22s, visibility 0s; }
+.rl-fold > div { min-height: 0; }
+.rl-fold[inert] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition-delay: 0s, 0s, .22s; }
+.rl-fold[inert] > div { overflow: hidden; }
+
+/* A level's value, and the way back to Auto beside it while a hand's choice stands. The button shows only while the words are out of its place. */
+.rl-header span { margin-left: auto; font-variant-numeric: tabular-nums; transition: translate .18s ease-in-out; }
+.held span { translate: calc(-61 * var(--u)); }
+.rl-panel .rl-auto {
+  position: absolute; right: 0; display: flex; align-items: center; justify-content: center; gap: calc(3.5 * var(--u)); width: calc(53 * var(--u)); height: calc(16.5 * var(--u));
+  border-radius: 99px; color: var(--white); background: color-mix(in srgb, var(--white) calc(12% - 9% * var(--red)), transparent);
+  box-shadow: inset 0 0 0 calc(1 * var(--u)) color-mix(in srgb, var(--white) calc(14% * var(--red)), transparent); transition: opacity .1s .08s;
+}
+.rl-auto svg { width: calc(11 * var(--u)); height: calc(11 * var(--u)); }
+/* After each press it still takes the next for a moment, or a second tap would be the track's. */
+:not(.held) > .rl-auto { opacity: 0; transition: opacity .06s, visibility 0s .6s; }
+:not(.held) > .rl-auto:not(:active) { visibility: hidden; }
+.rl-panel .rl-auto:active { background: color-mix(in srgb, var(--white) 30%, transparent); }
+
+.rl-panel .rl-switch { position: relative; width: calc(54 * var(--u)); height: calc(24 * var(--u)); border-radius: 99px; background: color-mix(in srgb, var(--white) 20%, transparent); transition: background-color .25s; }
+.rl-switch::after {
+  content: ""; position: absolute; left: calc(2 * var(--u)); top: calc(2 * var(--u)); width: calc(32 * var(--u)); height: calc(20 * var(--u)); border-radius: 99px;
+  background: var(--white); box-shadow: 0 calc(.5 * var(--u)) calc(2 * var(--u)) rgb(0 0 0 / .22); transition: translate .32s cubic-bezier(.3, 1.25, .4, 1), scale .2s;
+}
+.rl-panel .rl-switch[aria-checked=true] { background: var(--accent); transition: none; }
+.rl-switch[aria-checked=true]::after { translate: calc(18 * var(--u)); }
+.rl-switch:active::after { scale: 1.06 1.1; }
+
+/* Its sliders. js/panel/slider.js sets --p, the thumb's place from 0 to 1, and --grip, how much it is held. --x is the thumb's center. --near says
+   that a mouse is over a level: its thumb answers, before it is taken. @property lets it glide; where that is missing, it needs the 0 below. */
+@property --near { syntax: '<number>'; inherits: true; initial-value: 0; }
+.rl-pill {
+  --inset: .045817; --long: calc(251 * var(--u)); --x: calc((var(--inset) + var(--p) * (1 - 2 * var(--inset))) * var(--long)); --near: 0;
+  position: relative; width: var(--long); height: calc(23 * var(--u)); touch-action: pan-y pinch-zoom; transition: --near .2s ease-out;
+}
+.rl-pill:not(.rl-choice) { cursor: ew-resize; }
+@media (hover: hover) { .rl-pill:not(.rl-choice):hover { --near: 1; } }
+.rl-track { height: calc(23 * var(--u)); border-radius: 99px; background: var(--ramp); box-shadow: inset 0 0 0 calc(1 * var(--u)) var(--edge); }
+[data-part=red] { --edge: rgb(0 0 0 / .1); }
+[data-part=keyboard], .rl-choice { --edge: color-mix(in srgb, var(--white) 14%, transparent); }
+.rl-track svg { width: 100%; height: 100%; fill: var(--white); stroke: none; }
+.rl-thumb { position: absolute; left: 0; top: 50%; transform: translateX(var(--x)); }
+.rl-ring, .rl-lens { position: absolute; border-radius: 50%; }
+.rl-ring {
+  inset: calc(-10.5 * var(--u)); padding: calc(3 * var(--u)); background: var(--white); box-shadow: inset 0 0 0 calc(.5 * var(--u)) rgb(0 0 0 / .3);
+  scale: calc(1 + .18 * var(--near) * (1 - var(--grip)) + 1.095 * var(--grip)); opacity: calc(1 - 1.6 * var(--grip));
+}
+.rl-ring::after { content: ""; display: block; height: 100%; border-radius: 50%; background: var(--color); box-shadow: inset 0 0 0 calc(.5 * var(--u)) rgb(0 0 0 / .3); }
+/* Held, the thumb is a clear lens: the track beneath it, twice as wide. Lifted, its rim catches the light as the panel's does. It grows with the ring,
+   from the ring's 21 points to its own 44, and ends at exactly 1: at .9999 Chrome would round what is in it to other pixels than the track's. */
+.rl-lens {
+  --solid: linear-gradient(#000 0 0);
+  inset: calc(-22 * var(--u)); overflow: hidden; box-shadow: 0 calc(3 * var(--u)) calc(9 * var(--u)) rgb(0 0 0 / calc(.28 + .2 * var(--lift)));
+  scale: calc(1 - (1 - var(--grip)) * (.5227 - .0859 * var(--near))); opacity: calc(1.8 * var(--grip));
+}
+.rl-lens .rl-track { position: absolute; left: 50%; top: calc(10.5 * var(--u)); width: calc(2 * var(--long)); transform: translateX(calc(-2 * var(--x))); }
+.rl-lens::before { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 calc(1 * var(--u)) rgb(0 0 0 / .35); }
+.rl-lens::after {
+  content: ""; position: absolute; inset: calc(1 * var(--u)); padding: calc((1 + .5 * var(--lift)) * var(--u)); border-radius: 50%;
+  background: linear-gradient(
+    color-mix(in srgb, var(--white) calc(50% + 45% * var(--lift)), transparent),
+    color-mix(in srgb, var(--white) calc(12% + 23% * var(--lift)), transparent),
+    color-mix(in srgb, var(--white) calc(28% + 37% * var(--lift)), transparent));
+  -webkit-mask: var(--solid) content-box, var(--solid); -webkit-mask-composite: xor; mask: var(--solid) content-box exclude, var(--solid);
+}
+.rl-choice { --inset: .1; --ramp: color-mix(in srgb, var(--white) calc(10% - (5% + 3% * var(--red)) * var(--lift)), transparent); }
+.rl-capsule { position: absolute; inset: calc(-9.5 * var(--u)) calc(-23.1 * var(--u)); overflow: hidden; border-radius: 99px; background: var(--white); box-shadow: 0 calc(.5 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / .25); }
+.rl-names { position: absolute; left: 0; top: 0; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; width: var(--long); height: calc(23.2 * var(--u)); text-align: center; font-size: calc(11 * var(--u)); font-weight: 500; color: var(--quiet); }
+/* A name is dark only where the capsule is over it. */
+.rl-capsule .rl-names { left: 50%; top: calc(-2 * var(--u)); transform: translateX(calc(-1 * var(--x))); color: rgb(0 0 0 / .85); }
+
+/* What a finger can hit is 44 px high, though it looks smaller, and no line of words lies over it. Where there is no room for that, two
+   neighbors meet halfway between what shows of them. */
+.rl-panel > * { pointer-events: none; }
+.rl-panel :is(button, .rl-pill) { pointer-events: auto; }
+.rl-pill::before, .rl-switch::before, button.rl-item::before, .rl-auto::before { content: ""; position: absolute; inset: min(50% - 22px, 0px) 0; }
+.rl-pill::before { right: calc(-12 * var(--u)); left: calc(-10 * var(--u)); }
+.rl-auto { z-index: 1; }
+.rl-auto::before { inset: calc(-10.5 * var(--u)) calc(-12 * var(--u)) calc(-3.4 * var(--u)) calc(-4 * var(--u)); }
+[data-part=red-auto]::before { top: calc(-18 * var(--u)); }
+.rl-item[data-part=pause-hour]::before { inset: min(100% - 44px, 0px) 0 0; }
+.rl-item[data-part=pause-sunrise]::before { inset: 0 0 min(100% - 44px, 0px); }
+
+/* The keyboard's place, in the display's white: on glass, and round a red track. It is as thick on a small panel as on a big one. */
+.rl-panel :focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.rl-pill:focus-visible { border-radius: 99px; }
+.rl-panel button.rl-item:focus-visible { border-radius: 99px; outline-offset: calc(-1 * var(--u)); }
+
+/* Without WebGL, and for whoever asked for something plain. */
+.rl-panel:not(.glazed) {
+  --body: color-mix(in srgb, var(--white) 11%, #000);
+  background: color-mix(in srgb, var(--body) calc(76% + 14% * var(--red)), transparent);
+  -webkit-backdrop-filter: blur(calc(12 * var(--u))) saturate(1.5); backdrop-filter: blur(calc(12 * var(--u))) saturate(1.5);
+  box-shadow: inset 0 0 0 .75px color-mix(in srgb, var(--white) 26%, transparent), 0 0 calc(1.5 * var(--u)) rgb(0 0 0 / .5),
+    0 calc((5 + 24 * var(--lift)) * var(--u)) calc((14 + 40 * var(--lift)) * var(--u)) rgb(0 0 0 / calc(.25 + .3 * var(--lift)));
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .rl-panel:not(.glazed) { background: var(--body); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) {
+  .rl-panel { --quiet: var(--white); --loud: var(--white); }
+  .rl-panel:not(.glazed) { box-shadow: inset 0 0 0 1px var(--white); }
+  .rl-rule { background: color-mix(in srgb, var(--white) 60%, transparent); }
+  .rl-panel .rl-auto { background: none; box-shadow: inset 0 0 0 1px var(--white); }
+}
+@media (prefers-reduced-motion: reduce) { .rl-fold, .rl-header span, .rl-pill, .rl-switch::after { transition-property: opacity, visibility; } }

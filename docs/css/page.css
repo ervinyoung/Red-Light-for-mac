@@ -1,0 +1,66 @@
+/* The page: its measures, type and colors, the bar, the words and the footer. */
+:root {
+  --bar: 52px;
+  --content: min(100vw - 48px, 87.5vw, 1480px);
+  --side: calc((100% - var(--content)) / 2);               /* beside the content, in what is as wide as the page: 100vw would count the scrollbar in */
+  --white: #f5f5f7;
+  --gray: #8e8e93;
+  --tile: #1d1d1f;
+  --section: clamp(104px, 5vw + 72px, 176px);
+  --headline: clamp(40px, 20px + 3.05vw, 80px);
+}
+@media (max-width: 734px) { :root { --content: calc(100vw - 48px); } }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-padding-top: var(--bar); background: #000; color-scheme: dark; touch-action: manipulation; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }   /* manipulation: two quick taps don't zoom */
+body { font: 600 17px/1.235 -apple-system, system-ui, sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+strong { font-weight: inherit; color: var(--white); }
+:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+.wide { width: var(--content); margin-inline: auto; }
+
+/* Bar. It is black glass. Its color is on itself and never changes, because Safari copies it to the strip behind an iPhone's clock only while the page
+   moves. What the scroll brings is on ::before: the hairline, or the blur would take it, and the glass, black at its top, or what glows in it would stop dead there. */
+.bar { position: sticky; top: 0; z-index: 10; height: var(--bar); background: rgb(0 0 0 / .8); }
+.bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#000, transparent); box-shadow: inset 0 -1px rgb(255 255 255 / .2); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); }
+@supports (animation-timeline: scroll()) {                                /* black on black until something comes under it */
+  .bar::before { animation: glass linear both; animation-timeline: scroll(); animation-range: 0 var(--bar); }
+  @keyframes glass { from { opacity: 0; } }
+}
+.bar .wide { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.bar-name { font-size: 21px; line-height: 1.19; letter-spacing: -.004em; }
+.bar a { scroll-margin-top: calc(-1 * var(--bar)); }                     /* it is never under the bar: focus on it doesn't scroll the page */
+
+.pill { position: relative; display: inline-block; padding: 4px 12px; border-radius: 980px; background: var(--white); color: #000; font-size: 12px; line-height: 16px; font-weight: 400; white-space: nowrap; transition: background .2s, scale .15s ease-out; }
+.pill::after { content: ""; position: absolute; inset: -10px 0; }       /* a finger's worth of target */
+.pill.large { padding: 11px 21px; font-size: 17px; line-height: 21px; }
+.pill:active { scale: .97; }
+.pill.soon { background: #1d1d1f; color: #a1a1a6; pointer-events: none; }       /* nothing to download yet: a label, not a button */
+footer a:active { color: var(--white); }
+@media (hover: hover) { .pill:hover { background: #fff; } footer a:hover { color: var(--white); } }
+
+/* Words */
+.headline { font-size: var(--headline); line-height: 1.0625; letter-spacing: -.011em; font-weight: 600; text-wrap: balance; }
+.words > * + .headline { margin-top: 12px; }
+.name { margin-top: 12px; font-size: 28px; line-height: 32px; letter-spacing: -.008em; color: #ff5a3c; }
+.intro { margin-top: 36px; font-size: clamp(21px, 15.4px + .6vw, 28px); line-height: 1.167; color: var(--gray); text-wrap: pretty; }
+.needs { margin-top: 16px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--gray); }
+
+.feature { padding-top: var(--section); }
+.close { padding-block: var(--section); }
+.close .pill { margin-top: 32px; }
+
+/* Footer */
+footer { padding-bottom: 28px; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--gray); }
+footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-top: 18px; border-top: 1px solid #333336; }
+footer p { flex: 1 1 300px; max-width: 560px; text-wrap: pretty; }
+footer p a { text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: 2px; }
+footer nav { display: flex; align-items: start; gap: 24px; }
+footer a { padding-block: 6px; margin-block: -6px; }
+footer p a:focus-visible { padding-block: 0; margin-block: 0; border-radius: 2px; outline: 1px solid var(--white); outline-offset: 0; background: var(--white); color: #000; text-decoration: none; }   /* a ring would strike through the lines above and below */
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .bar { background: #000; } .bar::before { -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { :root { --gray: #d1d1d6; --white: #fff; } .bar::before { box-shadow: inset 0 -1px #fff; } footer .wide { border-color: #fff; } }
+/* Where the system picks the colors, the pictures keep theirs, and a pill still has a shape: a border, because an outline is the focus's. */
+@media (forced-colors: active) { .stage, .tile { forced-color-adjust: none; } .pill { border: 1px solid; } }
