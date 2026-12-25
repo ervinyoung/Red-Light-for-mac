@@ -3,7 +3,7 @@
 /* clip-path, not overflow: where a tile ends between two pixels, overflow lets WebKit show a line of the plain picture. For the same reason what is inside bleeds a little. */
 .tile { position: relative; height: var(--height); clip-path: inset(0 round 28px); background: var(--tile); }
 /* Where the film plays, its pictures load first: js/main.js says when the tiles are near. */
-.plays .tiles:not(.near) i { background: none; }
+.plays .tiles:not(.near) i { background: none; -webkit-mask: none; mask: none; }
 .plays .tiles:not(.near) img { display: none; }
 .tiles p { max-width: 27em; margin-top: 32px; padding-left: 15px; font-size: clamp(17px, 13px + .28vw, 20px); color: var(--gray); text-wrap: pretty; }
 
@@ -31,7 +31,7 @@
 @supports (color: color(display-p3 1 1 1)) { .full-red { --light: color(display-p3 1 .175 0); } .room { --light: color(display-p3 1 .2578 0); } }
 /* Night Shift at its warmest: the color of 2,837 K. */
 .night-shift { --tint: 0; --light: rgb(255 178 99); }
-.night-shift, .full-red, .sky, .drawn {
+.night-shift, .full-red, .sky, .apps > i {
   position: absolute; inset: -1px;
   background: #000;                                       /* where the picture ends a hair early, WebKit would show --light */
   background-image: linear-gradient(var(--light) 0 0), linear-gradient(rgb(128 128 128 / var(--tint)) 0 0), var(--scene);
@@ -72,6 +72,7 @@
 /* The two tiles that turn red: a picture, a piece of the app's glass over it, and a button that is all of the tile. The glass is clearer than
    css/panel.css has it, for there is no text under it, and it answers the button. js/tile.js moves Red. */
 .room, .true-color { container-type: inline-size; background: #000; }
+.apps { position: absolute; inset: 0; isolation: isolate; }
 .tile .rl-panel { --lift: 0; --quiet-share: 88%; inset: auto var(--side) var(--side); width: auto; padding-bottom: calc(9 * var(--u)); transform-origin: 50% 50%; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1); }
 @media not ((prefers-reduced-transparency: reduce) or (prefers-contrast: more)) {
   .tile .rl-panel {
@@ -96,40 +97,28 @@
 .room .rl-pill { --grip: 0; --long: calc(100cqw - 2 * var(--side) - 52 * var(--u)); --end: calc(11.5 * var(--u)); }
 @media (prefers-contrast: more) { .room-name { color: var(--white); } }
 
-/* 4. One picture in the three apps that js/truecolor.js names in data-app: drawn in Figma, where Red is still on it, then as a photo in Photoshop,
-   and in TV it moves. The film is three layers, so that near things move more. It covers the tile, and what lies over it is measured in it. */
-.picture { position: absolute; left: 47%; top: 30%; translate: -47% -30%; width: max(100% + 2px, (var(--height) + 2px) * .76); aspect-ratio: 836 / 1100; }
-.picture > * { position: absolute; inset: 0; }
-.land, .others, .first { background: center / 100% 100% no-repeat; transition: transform 0s 1s; }
-.land { background-image: url(../img/balloons-land.webp); transform-origin: 50% 55%; }
-.others { background-image: url(../img/balloons-others.webp); }
-.first { background-image: url(../img/balloons-first.webp); }
-.drawn { --scene: url(../img/balloons-drawn.webp); --from: 0 0; --size: 100% 100%; }
-.drawn, .selection, .marquee { opacity: 0; transition: opacity .9s ease-in-out; }
-[data-app=Figma] :is(.drawn, .selection), [data-app=Photoshop] .marquee { opacity: 1; }
-[data-app=Figma] .selection { transition-duration: .3s; }
-/* The film: it starts gently, and it takes its time to come to rest. */
-[data-app=TV] :is(.land, .others, .first) { transition: transform 12s cubic-bezier(.3, .1, .2, 1); }
-[data-app=TV] .land { transform: scale(1.05); }
-[data-app=TV] .others { transform: translateY(-2.2%) scale(1.02); }
-[data-app=TV] .first { transform: translate(1.6%, -5%) scale(1.035); }
-/* What Figma draws round a thing that is selected: a line, its size, and a handle at each corner, which is a small white square on a larger blue one. */
-.selection { inset: 11.4% 34.7% 47.5% 13%; border: 1.5px solid var(--accent); }
-.selection::before {
-  --square: linear-gradient(var(--white) 0 0); --rim: linear-gradient(var(--accent) 0 0); --in: 1.5px; --out: calc(100% - 1.5px);
-  content: ""; position: absolute; inset: -5px;
-  background: var(--square) var(--in) var(--in), var(--square) var(--out) var(--in), var(--square) var(--in) var(--out), var(--square) var(--out) var(--out),
-    var(--rim) 0 0, var(--rim) 100% 0, var(--rim) 0 100%, var(--rim) 100% 100%;
-  background-size: 5.5px 5.5px, 5.5px 5.5px, 5.5px 5.5px, 5.5px 5.5px, 8.5px 8.5px, 8.5px 8.5px, 8.5px 8.5px, 8.5px 8.5px; background-repeat: no-repeat;
+/* 4. The apps that js/truecolor.js names in data-app, one in front and two behind it, over the colors of the one in front. Red is on each of these
+   pictures by itself: laid over all of them, WebKit would paint it as one flat color. */
+.apps { --from: 0 0; --size: 100% 100%; }
+.tv { --scene: url(../img/true-tv.webp); }
+.photoshop { --scene: url(../img/true-photoshop.webp); }
+.figma { --scene: url(../img/true-figma.webp); }
+.icon.tv { --scene: url(../img/app-tv.webp); }
+.icon.photoshop { --scene: url(../img/app-photoshop.webp); }
+.icon.figma { --scene: url(../img/app-figma.webp); }
+.apps > i:not(.icon) { opacity: 0; transition: opacity 0s .9s; }             /* one stays until the next has covered it */
+[data-app=TV] .tv:not(.icon), [data-app=Photoshop] .photoshop:not(.icon), [data-app=Figma] .figma:not(.icon), .true-color:not([data-app]) .figma:not(.icon) {
+  z-index: 1; opacity: 1; transition: opacity .9s ease-in-out;
 }
-.selection::after {
-  content: "437 × 452"; position: absolute; left: 50%; top: calc(100% + 8px); translate: -50%; padding: 2px 5px; border-radius: 4px;
-  font: 500 11px/14px -apple-system, system-ui, sans-serif; white-space: nowrap; color: var(--white); background: var(--accent);
+/* The seats. On the way, z-index goes along: the two that trade the front pass each other halfway, where they hardly touch, and the third goes behind them.
+   An icon's mask is a hair smaller than its picture, or the black under the picture would show along the edge. */
+.apps > .icon {
+  --wide: min(var(--height) * .533, 86cqw); inset: 43% auto auto 50%; width: var(--wide); height: var(--wide); margin: calc(var(--wide) / -2);
+  -webkit-mask: var(--scene) center / 99% 99%; mask: var(--scene) center / 99% 99%; transition: transform .85s cubic-bezier(.5, .05, .2, 1.12), z-index .85s;
 }
-.marquee { width: 100%; height: 100%; fill: none; stroke: #000; stroke-width: 1; }
-.marquee path { vector-effect: non-scaling-stroke; }
-.marquee path + path { stroke: #fff; stroke-dasharray: 5 4; animation: ants .6s linear infinite; }
-@keyframes ants { to { stroke-dashoffset: -9; } }
+[data-seat=front] { z-index: 12; }
+[data-seat=next] { z-index: 3; transform: translate(30.5%, -52%) scale(.62); }
+[data-seat=last] { z-index: 2; transform: translate(-30.5%, 49.5%) scale(.62); }
 .true-color .rl-panel {
   --u: clamp(1px, .405cqw, 1.35px); --side: 20px; inset: auto auto var(--side) 50%; transform: translateX(-50%); transform-origin: 0 50%;
   padding: calc(6 * var(--u)); padding-right: calc(17 * var(--u)); border-radius: 99px; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1), opacity .35s;
@@ -139,5 +128,5 @@
 .true-color.waiting .rl-panel { opacity: 0; scale: .86; }
 
 @media (min-width: 735px) and (max-width: 1279px) { .display { --at: 186px; } }
-@media (prefers-reduced-motion: reduce) { .line::after, .tile .rl-panel, .picture > * { transition: none; } .picture > * { transform: none !important; } .marquee path { animation: none; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .line::after, .tile .rl-panel { transition: none; } .apps > i { transition: none !important; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
 @media print { .tiles { flex-wrap: wrap; } .tiles li { break-inside: avoid; } .tile i { print-color-adjust: exact; } }
