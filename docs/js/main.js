@@ -3,6 +3,7 @@
 import { film } from './film/film.js';
 import { compare } from './compare.js';
 import { room } from './room.js';
+import { trueColor } from './truecolor.js';
 import { whenNear, whenSeen } from './view.js';
 
 const $ = selector => document.querySelector(selector), tiles = $('.tiles');
@@ -14,6 +15,7 @@ compare($('.compare'));
 const keys = $('.keys');                                    // css/tiles.css steps their light down, and they rest after 2.8 s
 if (whenSeen(keys, () => { keys.classList.replace('waiting', 'seen'); return 2800; })) keys.classList.add('waiting');
 room($('.room'));
+trueColor($('.true-color'));
 
 /* Where the tiles swipe, the keyboard can scroll them too. */
 new ResizeObserver(() => {

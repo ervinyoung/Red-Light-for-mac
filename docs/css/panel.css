@@ -23,6 +23,7 @@
   width: calc(26 * var(--u)); height: calc(26 * var(--u)); padding: calc(4.7 * var(--u)); border-radius: 50%;
   color: var(--quiet); background: color-mix(in srgb, var(--white) 14%, transparent); transition: background-color .25s;
 }
+.rl-on > svg { color: var(--white); background: var(--accent); }
 button.rl-item:active > svg { background: color-mix(in srgb, var(--white) 30%, transparent); transition: none; }
 div.rl-item { padding-bottom: calc(1.5 * var(--u)); }
 .rl-rule { height: calc(1 * var(--u)); background: color-mix(in srgb, var(--white) 10%, transparent); }

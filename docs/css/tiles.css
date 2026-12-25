@@ -1,5 +1,5 @@
-/* The three tiles and their captions. On a desktop they share a row; under 1100 px they swipe, and on paper they wrap. */
-.tiles { --gap: 20px; --height: clamp(440px, var(--content) * .36, 490px); display: grid; grid-template-columns: 1.87fr repeat(2, minmax(276px, 1fr)); gap: var(--gap); width: var(--content); margin: clamp(56px, 6vw, 96px) auto 0; padding: 0; list-style: none; }
+/* The four tiles and their captions. On a desktop they share a row; under 1280 px they swipe, and on paper they wrap. */
+.tiles { --gap: 20px; --height: clamp(440px, var(--content) * .36, 490px); display: grid; grid-template-columns: 1.35fr repeat(3, 1fr); gap: var(--gap); width: var(--content); margin: clamp(56px, 6vw, 96px) auto 0; padding: 0; list-style: none; }
 /* clip-path, not overflow: where a tile ends between two pixels, overflow lets WebKit show a line of the plain picture. For the same reason what is inside bleeds a little. */
 .tile { position: relative; height: var(--height); clip-path: inset(0 round 28px); background: var(--tile); }
 /* Where the film plays, its pictures load first: js/main.js says when the tiles are near. */
@@ -7,7 +7,7 @@
 .plays .tiles:not(.near) img { display: none; }
 .tiles p { max-width: 27em; margin-top: 32px; padding-left: 15px; font-size: clamp(17px, 13px + .28vw, 20px); color: var(--gray); text-wrap: pretty; }
 
-@media (max-width: 1099px), print {
+@media (max-width: 1279px), print {
   /* touch-action once more: Safari doesn't hand html's on to what scrolls by itself. */
   .tiles { display: flex; width: auto; overflow-x: auto; touch-action: manipulation; margin-top: 44px; padding: 12px var(--side); scroll-padding-inline: var(--side); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; outline-offset: -3px; }
   .tiles::-webkit-scrollbar { display: none; }
@@ -27,10 +27,11 @@
    what it gives where a tile rests, 100% and, in the dark room, 90%. The display is a Mac's, so --light is in its own primaries, Display P3. */
 .full-red { --tint: .5; --light: rgb(255 45 0); }
 .room { --tint: .375; --light: rgb(255 66 0); }
+.true-color { --tint: 0; --light: #fff; }
 @supports (color: color(display-p3 1 1 1)) { .full-red { --light: color(display-p3 1 .175 0); } .room { --light: color(display-p3 1 .2578 0); } }
 /* Night Shift at its warmest: the color of 2,837 K. */
 .night-shift { --tint: 0; --light: rgb(255 178 99); }
-.night-shift, .full-red, .sky {
+.night-shift, .full-red, .sky, .drawn {
   position: absolute; inset: -1px;
   background: #000;                                       /* where the picture ends a hair early, WebKit would show --light */
   background-image: linear-gradient(var(--light) 0 0), linear-gradient(rgb(128 128 128 / var(--tint)) 0 0), var(--scene);
@@ -42,7 +43,7 @@
    One pixel of the picture is one pixel of a Retina screen, so its text is as sharp as on the Mac: a taller tile sets the display further in, by --in.
    At that size a millimeter of the Mac is 4.9px. Its black glass is 16px wide, then come 4px of rubber and the edge of the lid.
    These follow tools/film/mac/Mac.swift by hand. The glass is the background, for WebKit draws a line where two borders meet. */
-.display { --at: 186px; --in: calc(var(--height) - 401px); container-type: size; --scene: url(../img/desktop.webp); --from: 0 0; --size: 600px; position: absolute; inset: var(--in) -2px -2px var(--in); background: #000 border-box; border: solid transparent; border-width: 16px 0 0 16px; border-top-left-radius: 46px; box-shadow: 0 0 0 4px #0a0a0b, 0 0 0 5.5px #1a1a1c, 0 0 0 6.5px #48484a, 0 24px 60px rgb(0 0 0 / .5); overflow: hidden; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.display { --at: 142px; --in: calc(var(--height) - 401px); container-type: size; --scene: url(../img/desktop.webp); --from: 0 0; --size: 600px; position: absolute; inset: var(--in) -2px -2px var(--in); background: #000 border-box; border: solid transparent; border-width: 16px 0 0 16px; border-top-left-radius: 46px; box-shadow: 0 0 0 4px #0a0a0b, 0 0 0 5.5px #1a1a1c, 0 0 0 6.5px #48484a, 0 24px 60px rgb(0 0 0 / .5); overflow: hidden; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
 .night-shift { border-top-left-radius: 31px; }
 /* A Mac's corners are no circles, they are eased: those of the glass by a power of 2.42, those of the display by 2.72. */
 @supports (corner-shape: superellipse(1)) {
@@ -68,8 +69,23 @@
 @keyframes lit { 0%, 14% { opacity: 1; } 22%, 36% { opacity: .41; } 44%, 100% { opacity: 0; } }
 @keyframes mid { 0%, 58% { opacity: 1; } 66%, 82% { opacity: .39; } 90%, 100% { opacity: 0; } }
 
+/* The two tiles that turn red: a picture, a piece of the app's glass over it, and a button that is all of the tile. The glass is clearer than
+   css/panel.css has it, for there is no text under it, and it answers the button. js/tile.js moves Red. */
+.room, .true-color { container-type: inline-size; background: #000; }
+.tile .rl-panel { --lift: 0; --quiet-share: 88%; inset: auto var(--side) var(--side); width: auto; padding-bottom: calc(9 * var(--u)); transform-origin: 50% 50%; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1); }
+@media not ((prefers-reduced-transparency: reduce) or (prefers-contrast: more)) {
+  .tile .rl-panel {
+    background: color-mix(in srgb, color-mix(in srgb, var(--white) 14%, #000) 55%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+    box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--white) 20%, transparent), inset 0 1px .5px color-mix(in srgb, var(--white) 35%, transparent),
+      inset 0 -1px .5px color-mix(in srgb, var(--white) 12%, transparent), 0 0 0 .5px rgb(0 0 0 / .35), 0 18px 50px rgb(0 0 0 / .4);
+  }
+}
+@media (hover: hover) { .tile:has(> button:hover) .rl-panel { scale: 1.02; } }
+.tile:has(> button:active) .rl-panel { scale: .985; }
+.tile > button { position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 28px; background: none; cursor: pointer; }
+.tile > button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+
 /* 3. The top of Red Light's panel over the desktop's clouds, under the room's name. js/room.js fills them, and moves Red with the room. */
-.room { container-type: inline-size; background: #000; }
 .sky { --scene: url(../img/clouds.webp); --from: 60% 20%; --size: cover; }
 .room > * { --u: clamp(1.16px, .405cqw, 1.45px); --side: 20px; }
 /* In line with the panel's words, and see-through. */
@@ -77,25 +93,51 @@
   position: absolute; left: calc(var(--side) + 12 * var(--u)); top: calc(var(--side) + 5 * var(--u));
   font-size: calc(24 * var(--u)); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; color: color-mix(in srgb, var(--white) 58%, transparent);
 }
-.room .rl-panel {
-  --lift: 0; --quiet-share: 88%; inset: auto var(--side) var(--side); width: auto; padding-bottom: calc(9 * var(--u)); transform-origin: 50% 50%; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1);
-}
 .room .rl-pill { --grip: 0; --long: calc(100cqw - 2 * var(--side) - 52 * var(--u)); --end: calc(11.5 * var(--u)); }
-/* Clearer glass than css/panel.css has, for there is no text under it. */
-@media not ((prefers-reduced-transparency: reduce) or (prefers-contrast: more)) {
-  .room .rl-panel {
-    background: color-mix(in srgb, color-mix(in srgb, var(--white) 14%, #000) 55%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
-    box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--white) 20%, transparent), inset 0 1px .5px color-mix(in srgb, var(--white) 35%, transparent),
-      inset 0 -1px .5px color-mix(in srgb, var(--white) 12%, transparent), 0 0 0 .5px rgb(0 0 0 / .35), 0 18px 50px rgb(0 0 0 / .4);
-  }
-}
 @media (prefers-contrast: more) { .room-name { color: var(--white); } }
-/* All of the tile is a button, and the panel answers it. */
-@media (hover: hover) { .room:has(> button:hover) .rl-panel { scale: 1.02; } }
-.room:has(> button:active) .rl-panel { scale: .985; }
-.room > button { position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 28px; background: none; cursor: pointer; }
-.room > button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 
-@media (max-width: 734px) { .display { --at: 142px; } }
-@media (prefers-reduced-motion: reduce) { .line::after, .room .rl-panel { transition: none; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
+/* 4. One picture in the three apps that js/truecolor.js names in data-app: drawn in Figma, where Red is still on it, then as a photo in Photoshop,
+   and in TV it moves. The film is three layers, so that near things move more. It covers the tile, and what lies over it is measured in it. */
+.picture { position: absolute; left: 47%; top: 30%; translate: -47% -30%; width: max(100% + 2px, (var(--height) + 2px) * .76); aspect-ratio: 836 / 1100; }
+.picture > * { position: absolute; inset: 0; }
+.land, .others, .first { background: center / 100% 100% no-repeat; transition: transform 0s 1s; }
+.land { background-image: url(../img/balloons-land.webp); transform-origin: 50% 55%; }
+.others { background-image: url(../img/balloons-others.webp); }
+.first { background-image: url(../img/balloons-first.webp); }
+.drawn { --scene: url(../img/balloons-drawn.webp); --from: 0 0; --size: 100% 100%; }
+.drawn, .selection, .marquee { opacity: 0; transition: opacity .9s ease-in-out; }
+[data-app=Figma] :is(.drawn, .selection), [data-app=Photoshop] .marquee { opacity: 1; }
+[data-app=Figma] .selection { transition-duration: .3s; }
+/* The film: it starts gently, and it takes its time to come to rest. */
+[data-app=TV] :is(.land, .others, .first) { transition: transform 12s cubic-bezier(.3, .1, .2, 1); }
+[data-app=TV] .land { transform: scale(1.05); }
+[data-app=TV] .others { transform: translateY(-2.2%) scale(1.02); }
+[data-app=TV] .first { transform: translate(1.6%, -5%) scale(1.035); }
+/* What Figma draws round a thing that is selected: a line, its size, and a handle at each corner, which is a small white square on a larger blue one. */
+.selection { inset: 11.4% 34.7% 47.5% 13%; border: 1.5px solid var(--accent); }
+.selection::before {
+  --square: linear-gradient(var(--white) 0 0); --rim: linear-gradient(var(--accent) 0 0); --in: 1.5px; --out: calc(100% - 1.5px);
+  content: ""; position: absolute; inset: -5px;
+  background: var(--square) var(--in) var(--in), var(--square) var(--out) var(--in), var(--square) var(--in) var(--out), var(--square) var(--out) var(--out),
+    var(--rim) 0 0, var(--rim) 100% 0, var(--rim) 0 100%, var(--rim) 100% 100%;
+  background-size: 5.5px 5.5px, 5.5px 5.5px, 5.5px 5.5px, 5.5px 5.5px, 8.5px 8.5px, 8.5px 8.5px, 8.5px 8.5px, 8.5px 8.5px; background-repeat: no-repeat;
+}
+.selection::after {
+  content: "437 × 452"; position: absolute; left: 50%; top: calc(100% + 8px); translate: -50%; padding: 2px 5px; border-radius: 4px;
+  font: 500 11px/14px -apple-system, system-ui, sans-serif; white-space: nowrap; color: var(--white); background: var(--accent);
+}
+.marquee { width: 100%; height: 100%; fill: none; stroke: #000; stroke-width: 1; }
+.marquee path { vector-effect: non-scaling-stroke; }
+.marquee path + path { stroke: #fff; stroke-dasharray: 5 4; animation: ants .6s linear infinite; }
+@keyframes ants { to { stroke-dashoffset: -9; } }
+.true-color .rl-panel {
+  --u: clamp(1px, .405cqw, 1.35px); --side: 20px; inset: auto auto var(--side) 50%; transform: translateX(-50%); transform-origin: 0 50%;
+  padding: calc(6 * var(--u)); padding-right: calc(17 * var(--u)); border-radius: 99px; transition: scale .4s cubic-bezier(.3, 1.4, .5, 1), opacity .35s;
+}
+.true-color .rl-item { height: auto; }
+.rl-item:not(.video) > svg + svg, .rl-item.video > svg:first-child { display: none; }
+.true-color.waiting .rl-panel { opacity: 0; scale: .86; }
+
+@media (min-width: 735px) and (max-width: 1279px) { .display { --at: 186px; } }
+@media (prefers-reduced-motion: reduce) { .line::after, .tile .rl-panel, .picture > * { transition: none; } .picture > * { transform: none !important; } .marquee path { animation: none; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
 @media print { .tiles { flex-wrap: wrap; } .tiles li { break-inside: avoid; } .tile i { print-color-adjust: exact; } }
