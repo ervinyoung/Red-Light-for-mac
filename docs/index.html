@@ -14,6 +14,11 @@
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="There’s more to your Mac than macOS lets on. Under the words, an open MacBook Pro in the dark: its screen is deep red, its keys are barely lit, and Red Light’s panel is in front of it.">
+<!-- Messages, Telegram and Discord play this in the picture's place. -->
+<meta property="og:video" content="https://ervinyoung.github.io/Red-Light-for-mac/img/social.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ervinyoung.github.io/Red-Light-for-mac/">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -56,6 +61,7 @@
 <link rel="modulepreload" href="js/compare.js">
 <link rel="modulepreload" href="js/drag.js">
 <link rel="modulepreload" href="js/room.js">
+<link rel="modulepreload" href="js/row.js">
 <link rel="modulepreload" href="js/tile.js">
 <link rel="modulepreload" href="js/truecolor.js">
 <link rel="modulepreload" href="js/view.js">
@@ -90,7 +96,7 @@
       <p class="intro">Your Mac could always do this.<br><strong>Red Light gives you the controls,</strong> then sets them for you.</p>
     </div>
 
-    <ul class="tiles" role="list" aria-label="Features">
+    <ul class="tiles" role="list" aria-label="Features" tabindex="0">
       <li class="tile-wide">
         <div class="tile compare">
           <div class="display">
@@ -112,7 +118,7 @@
         <div class="tile room"><i class="sky"></i></div>
         <p><strong>Adapts to your room.</strong> Eases&nbsp;off in bright&nbsp;light, goes&nbsp;deeper in the&nbsp;dark.</p>
       </li>
-      <li>
+      <li class="tile-wide">
         <div class="tile true-color">
           <div class="apps">
             <i class="tv"></i><i class="youtube"></i><i class="photoshop"></i><i class="figma"></i>

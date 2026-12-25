@@ -1,5 +1,15 @@
-/* The four tiles and their captions. On a desktop they share a row; under 1280 px they swipe, and on paper they wrap. */
-.tiles { --gap: 20px; --height: clamp(440px, var(--content) * .36, 490px); display: grid; grid-template-columns: 1.35fr repeat(3, 1fr); gap: var(--gap); width: var(--content); margin: clamp(56px, 6vw, 96px) auto 0; padding: 0; list-style: none; }
+/* The four tiles and their captions, in a row that goes on past the window's edge. The first three fill the page's width, and so do the last three: wide,
+   narrow, narrow, wide. So the row has two places to rest. On paper it wraps. */
+.tiles {
+  --gap: 20px; --height: clamp(440px, var(--content) * .36, 490px); --narrow: max(276px, (var(--content) - 2 * var(--gap)) / 3.87); --broad: calc(var(--content) - 2 * (var(--narrow) + var(--gap)));
+  display: flex; gap: var(--gap); margin-top: clamp(44px, 6vw - 12px, 84px); padding: 12px var(--side); list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); overscroll-behavior-x: contain; scrollbar-width: none; outline-offset: -3px;
+  touch-action: manipulation;                              /* once more: Safari doesn't hand html's on to what scrolls by itself */
+}
+.tiles::-webkit-scrollbar { display: none; }
+.tiles:has(.held) { overflow-x: hidden; }                  /* while a finger has the line: Safari takes a drag that drifts for a swipe of the row */
+.tiles li { flex: 0 0 var(--narrow); scroll-snap-align: start; }
+.tiles .tile-wide { flex-basis: var(--broad); }
 /* clip-path, not overflow: where a tile ends between two pixels, overflow lets WebKit show a line of the plain picture. For the same reason what is inside bleeds a little. */
 .tile { position: relative; height: var(--height); clip-path: inset(0 round 28px); background: var(--tile); }
 /* Where the film plays, its pictures load first: js/main.js says when the tiles are near. */
@@ -7,19 +17,27 @@
 .plays .tiles:not(.near) img { display: none; }
 .tiles p { max-width: 27em; margin-top: 32px; padding-left: 15px; font-size: clamp(17px, 13px + .28vw, 20px); color: var(--gray); text-wrap: pretty; }
 
-@media (max-width: 1279px), print {
-  /* touch-action once more: Safari doesn't hand html's on to what scrolls by itself. */
-  .tiles { display: flex; width: auto; overflow-x: auto; touch-action: manipulation; margin-top: 44px; padding: 12px var(--side); scroll-padding-inline: var(--side); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; outline-offset: -3px; }
-  .tiles::-webkit-scrollbar { display: none; }
-  .tiles:has(.held) { overflow-x: hidden; }                /* while a finger has the line: Safari takes a drag that drifts for a swipe of the row */
-  .tiles li { flex: 0 0 300px; scroll-snap-align: start; }
-  .tiles .tile-wide { flex-basis: 560px; }
-  .tiles p { margin-top: 24px; }
+@media (max-width: 1239px) { .tiles { --narrow: 300px; --broad: 560px; } .tiles p { margin-top: 24px; } }
+/* A caption fades where its tile leaves the window, so that no letter of it is cut. */
+@supports (animation-timeline: view(inline)) {
+  .tiles p { animation: comes linear both, goes linear forwards; animation-timeline: view(inline); animation-range: entry 45% entry 95%, exit 5% exit 55%; }
+  @keyframes comes { from { opacity: 0; } }
+  @keyframes goes { to { opacity: 0; } }
 }
-/* On a phone each stop of the row shows one tile: the first on the page's left edge, the last on its right, the middle one between them. The 58px are the
+/* The buttons that turn the row, which js/row.js makes. A finger doesn't need them. */
+.turn { display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px; }
+.turn button { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #333336; color: var(--white); cursor: pointer; transition: background .2s, opacity .3s, scale .15s ease-out; }
+.turn button:active { scale: .94; }
+.turn button:disabled { opacity: .4; cursor: default; scale: none; }
+.turn svg { display: block; width: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .turn button:not(:disabled):hover { background: #48484a; } }
+@media (hover: none) { .turn { display: none; } }
+
+/* On a phone each stop of the row shows one tile: the first on the page's left edge, the last on its right, the others between them. The 58px are the
    page's edge, the gap, and 14px of the next tile: less than the 15px that a caption keeps clear on both sides, so none of its letters is cut. */
 @media (max-width: 734px) {
-  .tiles li, .tiles .tile-wide { flex-basis: min(400px, 100vw - 58px); scroll-snap-align: center; }
+  .tiles { --narrow: min(400px, 100vw - 58px); --broad: var(--narrow); }
+  .tiles li { scroll-snap-align: center; }
   .tiles p { padding-right: 15px; }
 }
 
@@ -42,7 +60,7 @@
    One pixel of the picture is one pixel of a Retina screen, so its text is as sharp as on the Mac: a taller tile sets the display further in, by --in.
    At that size a millimeter of the Mac is 4.9px. Its black glass is 16px wide, then come 4px of rubber and the edge of the lid.
    These follow tools/film/mac/Mac.swift by hand. The glass is the background, for WebKit draws a line where two borders meet. */
-.display { --at: 142px; --in: calc(var(--height) - 401px); container-type: size; --scene: url(../img/desktop.webp); --from: 0 0; --size: 600px; position: absolute; inset: var(--in) -2px -2px var(--in); background: #000 border-box; border: solid transparent; border-width: 16px 0 0 16px; border-top-left-radius: 46px; box-shadow: 0 0 0 4px #0a0a0b, 0 0 0 5.5px #1a1a1c, 0 0 0 6.5px #48484a, 0 24px 60px rgb(0 0 0 / .5); overflow: hidden; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.display { --at: 186px; --in: calc(var(--height) - 401px); container-type: size; --scene: url(../img/desktop.webp); --from: 0 0; --size: 600px; position: absolute; inset: var(--in) -2px -2px var(--in); background: #000 border-box; border: solid transparent; border-width: 16px 0 0 16px; border-top-left-radius: 46px; box-shadow: 0 0 0 4px #0a0a0b, 0 0 0 5.5px #1a1a1c, 0 0 0 6.5px #48484a, 0 24px 60px rgb(0 0 0 / .5); overflow: hidden; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
 .night-shift { border-top-left-radius: 31px; }
 /* A Mac's corners are no circles, they are eased: those of the glass by a power of 2.42, those of the display by 2.72. */
 @supports (corner-shape: superellipse(1)) {
@@ -119,6 +137,13 @@
 [data-seat=next] { z-index: 4; transform: translate(29%, -53%) scale(.62); }
 [data-seat=then] { z-index: 3; transform: translate(32%, 45%) scale(.5); }
 [data-seat=last] { z-index: 2; transform: translate(-28%, 51%) scale(.6); }
+/* On a wide tile they stand apart. */
+@container (min-width: 460px) {
+  [data-seat=front] { transform: translate(1%, 0) scale(1.15); }
+  [data-seat=next] { transform: translate(61%, -34%) scale(.7); }
+  [data-seat=then] { transform: translate(63%, 37%) scale(.56); }
+  [data-seat=last] { transform: translate(-60%, 18%) scale(.76); }
+}
 .true-color .rl-panel {
   --u: clamp(1px, .405cqw, 1.35px); --side: 20px; inset: auto auto var(--side) 50%; transform: translateX(-50%); transform-origin: 0 50%;
   padding: calc(6 * var(--u)); padding-right: calc(17 * var(--u)); border-radius: 99px;
@@ -126,6 +151,6 @@
 .true-color .rl-item { height: auto; }
 .rl-item:not(.video) > svg + svg, .rl-item.video > svg:first-child { display: none; }
 
-@media (min-width: 735px) and (max-width: 1279px) { .display { --at: 186px; } }
+@media (max-width: 734px) { .display { --at: 142px; } }
 @media (prefers-reduced-motion: reduce) { .line::after, .tile .rl-panel { transition: none; } .apps > i { transition: none !important; } .keys.seen .lit, .keys.seen .mid { animation: none; } }
-@media print { .tiles { flex-wrap: wrap; } .tiles li { break-inside: avoid; } .tile i { print-color-adjust: exact; } }
+@media print { .tiles { flex-wrap: wrap; overflow: visible; } .tiles p { animation: none; } .turn { display: none; } .tiles li { break-inside: avoid; } .tile i { print-color-adjust: exact; } }

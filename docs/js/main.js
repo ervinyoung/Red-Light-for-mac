@@ -3,6 +3,7 @@
 import { film } from './film/film.js';
 import { compare } from './compare.js';
 import { room } from './room.js';
+import { turn } from './row.js';
 import { trueColor } from './truecolor.js';
 import { whenNear, whenSeen } from './view.js';
 
@@ -16,11 +17,7 @@ const keys = $('.keys');                                    // css/tiles.css ste
 if (whenSeen(keys, () => { keys.classList.replace('waiting', 'seen'); return 2800; })) keys.classList.add('waiting');
 room($('.room'));
 trueColor($('.true-color'));
-
-/* Where the tiles swipe, the keyboard can scroll them too. */
-new ResizeObserver(() => {
-  if (getComputedStyle(tiles).overflowX !== 'visible') tiles.tabIndex = 0; else tiles.removeAttribute('tabindex');
-}).observe(tiles);
+turn(tiles);
 
 /* A press shows (:active in the styles) while the finger is down. Without a listener for touches, iOS tells the page of a finger only once it has left. */
 addEventListener('touchstart', () => {}, { passive: true });
