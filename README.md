@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ervinyoung.github.io/Red-Light-for-mac/"><picture>
+  <a href="https://redlightformac.com/"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/btn-site-dark.png" width="196" height="44">
     <img src="docs/img/btn-site-light.png" width="196" height="44" alt="Visit the website">
   </picture></a>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ervinyoung.github.io/Red-Light-for-mac/"><img src="docs/img/hero.jpg" alt="The Red Light panel open from the macOS menu bar at night, with sliders for Red, Keyboard Backlight and Turn Off After Inactivity, and Pause" width="100%"></a>
+  <a href="https://redlightformac.com/"><img src="docs/img/hero.jpg" alt="The Red Light panel open from the macOS menu bar at night, with sliders for Red, Keyboard Backlight and Turn Off After Inactivity, and Pause" width="100%"></a>
 </p>
 
 It was in your Mac all along. The display can go past Night Shift's orange, all the way to red. The keyboard
