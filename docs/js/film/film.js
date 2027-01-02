@@ -1,8 +1,9 @@
 /**
- * The opening: a shut Mac under the words. It opens, its display loses its blue, its keys go dim, and then the panel on it is the visitor's.
+ * The opening: a shut Mac under the words. It opens, its display loses its blue and gets a little of it back, its keys go dim, and then the panel on it is the visitor's.
  * This hides loading, the clock, pause and replay, the visitor's hand, and what stands there when something is missing.
  */
 
+import { Gather } from '../gather.js';
 import { createMac } from '../mac/mac.js';
 import { clamp } from '../math.js';
 import { createPanel } from '../panel/createPanel.js';
@@ -11,7 +12,7 @@ import { createButton } from './button.js';
 import { macIn, panelIn } from './layout.js';
 import { score, AGAIN, OPENS, ARRIVED, LENGTH } from './score.js';
 
-const WHAT = 'A MacBook Pro opens. Its screen goes from full color to deep red, and its keys go dim.';
+const WHAT = 'A MacBook Pro opens. Its screen goes from full color to deep red, then back to a softer red, and its keys go dim.';
 /** How bright the keys look at a place on their slider: to the eye, lightness is the cube root of light, so every step down shows. */
 const look = place => Math.cbrt(KEYBOARD.light(place));
 /** How far the keys are behind the thumb, in seconds. */
@@ -32,9 +33,10 @@ export function film(section) {
   section.append(stage);
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), held = new URLSearchParams(location.search).get('t');
+  const contrast = matchMedia('(prefers-contrast: more)');
   let t = Number(held) || 0, playing = held === null, taken = false;       // where the film is, and whether the levels are the visitor's
   let loaded = false, seen = false, near = false, lost = 0;                // what it waits for
-  let frame = 0, last = 0, drawn, lit;
+  let frame = 0, last = 0, drawn, lit, own;                                 // `own`: the red under the visitor's hand
 
   /** Puts the Mac where a stage of this size wants it, and returns the place. */
   function seat() {
@@ -85,13 +87,22 @@ export function film(section) {
     panel.show(state);
     const { red, keyboard } = panel.levels;
     lit = Math.abs(keyboard - (lit ?? keyboard)) < .002 ? keyboard : lit + (keyboard - lit) * (1 - Math.exp(-passed / BEHIND));
-    mac.show({ ...state, red, keys: state.glow * look(lit) });
+    const { middle, around } = contrast.matches ? own = new Gather(red, true) : taken ? gathered(state, red, passed) : own = state.gather ?? new Gather(red);
+    mac.show({ ...state, red: middle, around, keys: state.glow * look(lit) });
     panel.draw();
     if (!calm.matches) words.style.opacity = state.words;
     stage.style.opacity = state.stage;
     stage.style.visibility = '';
     button(over() ? 'replay' : playing ? 'pause' : 'play', playing ? state.button : 1);
-    if (goes() || lit !== keyboard) next();
+    if (goes() || lit !== keyboard || taken && own && !own.settled) next();
+  }
+
+  /** The red on the display while the levels are the visitor's. As in the app it gathers only under their hand: what a key or a button does is even. */
+  function gathered({ gather }, red, passed) {
+    if (own === gather) own = gather.copy(calm.matches);
+    if (panel.holds.red) own.follow(red); else if (own.settled) own = new Gather(red, calm.matches); else own.release(red);
+    own.step(passed);
+    return own;
   }
 
   /** Puts everything in its place and draws at once, before the browser shows the new size. */

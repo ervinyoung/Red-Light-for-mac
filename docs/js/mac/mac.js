@@ -20,14 +20,14 @@ const SIZES = Object.entries(model.sizes).map(([name, scale]) => ({ name, wide: 
  *   shut          a promise: enough is here to show the Mac shut
  *   ready         a promise: everything is. When the graphics context was lost and is back, it is a new one: the Mac puts its pictures on again.
  *                 Both reject where the Mac can't be drawn, and when one of their pictures can't be had
- *   show(state)   { lights, camera, lid, wake, red, keys, icon }, any of them, 0 to 1: how far the room's lights are up, how far the camera has come
- *                 (all the way, if nobody says), how far the lid is open, how bright the display is, the app's Red, how bright the keys look, and
- *                 how lit the app's menu bar icon is
+ *   show(state)   { lights, camera, lid, wake, red, around, keys, icon }, any of them, 0 to 1: how far the room's lights are up, how far the camera has come
+ *                 (all the way, if nobody says), how far the lid is open, how bright the display is, the app's Red, and what of it
+ *                 there is around the middle (js/gather.js; if nobody says, it is even), how bright the keys look, and how lit the app's menu bar icon is
  *   places()      { display, picture }: the four corners of the display, and those of its whole picture, which is wider than what is seen of it,
  *                 from the top left clockwise, [x, y] each, in css px from the canvas's corner
  */
 export function createMac(canvas) {
-  const state = { lights: 0, camera: 1, lid: 0, wake: 0, red: 0, keys: 0, icon: 0 };
+  const state = { lights: 0, camera: 1, lid: 0, wake: 0, red: 0, around: undefined, keys: 0, icon: 0 };
   let draw = () => {};
 
   const view = () => viewIn(canvas.clientWidth, canvas.clientHeight, state.camera);

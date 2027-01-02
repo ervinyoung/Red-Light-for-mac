@@ -1,6 +1,7 @@
 /** Draws the Mac on the graphics chip: the base from its traced pictures, and the lid from its own shape. */
 import model from './model.js';
 import { ICON } from '../desktop.js';
+import { OUTLINE, POINTS } from '../gather.js';
 import { clamp, smooth } from '../math.js';
 import { warmth } from '../warmth.js';
 import { angleOf, pictured, PICTURE } from './stage.js';
@@ -45,8 +46,9 @@ export function painter(gl) {
   const known = {
     ...model.marks, PICTURE, ICON: pictured(ICON),
     TILE: turns.tile, EDGE_TILE: edges.tile,
+    ...Object.fromEntries(Object.entries(OUTLINE).map(([name, v]) => [name, [v]])),
   };
-  const constants = { LOGO: lines.length, TURNS: turns.angles.length, EDGES: edges.angles.length, ACROSS: model.across };
+  const constants = { LOGO: lines.length, TURNS: turns.angles.length, EDGES: edges.angles.length, ACROSS: model.across, POINTS };
   for (const [name, v] of Object.entries(known)) constants[name] = v.length > 1 ? `vec${v.length}(${v})` : `float(${v})`;
   const [glowing, spilling, base, front, cover] = [GLOW, SPILL, BASE, FRONT, LID].map(part => program(gl, part, constants));
   const drawFoot = triangles(gl, front, { place: 3 }, foot()), drawLid = triangles(gl, cover, { place: 3, light: 4 }, lidMesh(lid));
@@ -79,14 +81,14 @@ export function painter(gl) {
   gl.frontFace(gl.CW);                                     // the lid's lengths run toward the viewer, which turns its triangles over
   gl.clearColor(0, 0, 0, 0);
 
-  let glowOf = null, spillOf = null;                       // the Red that the display's light was made for, and the lid that its light on the base was
+  let glowOf = null, spillOf = null;                       // the reds that the display's light was made for, and the lid that its light on the base was
   function wear(name, picture) {
     pictures[name].show(picture);
     if (name === 'desktop') glowOf = null;
   }
 
-  function paint({ lights, lid: open, wake, red, keys, icon }, view) {
-    const warm = Object.values(warmth(red)), shine = wake ** 2.2;                       // `wake` and `keys` are as the eye has them
+  function paint({ lights, lid: open, wake, red, around = Array(POINTS).fill(red), keys, icon }, view) {
+    const reds = around.join(), warm = new Float32Array(around.flatMap(red => [...Object.values(warmth(red)), 0])), shine = wake ** 2.2;                       // `wake` and `keys` are as the eye has them
     const clip = point => { const [x, y] = view.place(point); return [x / view.width * 2 - 1, 1 - y / view.height * 2]; };
     const lens = [2 * model.focal * view.scale / view.width, 2 * model.focal * view.scale / view.height, ...clip(model.center)];
     const angle = angleOf(open), stands = [...hinge, Math.cos(angle), Math.sin(angle)], degrees = open * model.open;
@@ -95,11 +97,11 @@ export function painter(gl) {
 
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
     gl.colorMask(true, true, true, true);
-    if (shine > 0 && glowOf !== red) {
+    if (shine > 0 && glowOf !== reds) {
       glowing.use();
-      glowing.set('warmth', ...warm, 0);
+      glowing.many('warmth', warm);
       pictures.glow.render(...GLOW_SIZE, () => gl.drawArrays(gl.TRIANGLES, 0, 3));
-      glowOf = red; spillOf = null;
+      glowOf = reds; spillOf = null;
     }
     if (shine > 0 && spillOf !== open) {
       spilling.use();
@@ -127,7 +129,7 @@ export function painter(gl) {
     gl.enable(gl.CULL_FACE);
     gl.colorMask(true, true, true, true);
     cover.use();
-    cover.set('lens', ...lens); cover.set('hinge', ...stands); cover.set('warmth', ...warm, 0);
+    cover.set('lens', ...lens); cover.set('hinge', ...stands); cover.many('warmth', warm);
     cover.set('dawn', ...dawn);
     cover.set('edgesAt', among(edges.angles, degrees));
     cover.set('room', room('lid'));

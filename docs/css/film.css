@@ -6,8 +6,8 @@
 /* The film has the first screen to itself. --screen is the room there, and --high how much of it the film takes: no more than the open Mac needs, and it
    stands in the middle. On a phone the panel goes above the Mac: with the button under it that takes 612px, all that Safari leaves under the bar on a phone of
    390 x 844, and a shorter screen gets a higher stage.
-   --front is how wide the Mac's front edge is and --below the black under its foot; js/film/layout.js reads both from the stage's padding. In widths of that
-   edge the open Mac is --mac-open high and the shut one --mac-shut, as mac.css says; the black above the lid is .031, and with the panel above it the Mac
+   --front is how wide the Mac's front edge is and --below the black under its foot; js/film/layout.js reads both from the stage's padding.
+   In widths of that edge the open Mac is --mac-open high and the shut one --mac-shut, as mac.css says; the black above the lid is .031, and with the panel above it the Mac
    is --both high. The button has its place beside the Mac, where the black under the foot is .045, or 80px under the foot. */
 .plays .still { display: none; }
 .plays .film {
@@ -18,7 +18,10 @@
   --over: (var(--high) - 80px) / (var(--mac-open) + .031);
   --front: min(92cqw, max(var(--beside), var(--over)), (var(--high) - 84px) / var(--both) + 3 * max(0px, 100cqw - 475px));
   --below: min(var(--high) - (var(--mac-open) + .031) * var(--front), max(80px, var(--high) / 2 + 38px - var(--both) / 2 * var(--front)));
-  position: relative; container-type: inline-size; margin-block: max(0px, (var(--screen) - var(--high)) / 2);
+  container-type: inline-size;
+}
+.plays .film {
+  position: relative; margin-block: max(0px, (var(--screen) - var(--high)) / 2);
 }
 .stage { position: relative; height: var(--high); padding: 0 calc((100cqw - var(--front)) / 2) var(--below); }
 .stage canvas { position: absolute; }
@@ -34,7 +37,8 @@
 }
 /* Without motion the Mac is open under them. Its room is there before it is, or the page would jump. */
 @media (prefers-reduced-motion: reduce) {
-  .plays .film { --flow: (60px + 2.125 * var(--headline)); display: grid; grid-template-rows: auto var(--high); row-gap: 20px; }
+  .plays .film { --flow: (60px + 2.125 * var(--headline)); }
+  .plays .film { display: grid; grid-template-rows: auto var(--high); row-gap: 20px; }
   .film-button { display: none; }
 }
 

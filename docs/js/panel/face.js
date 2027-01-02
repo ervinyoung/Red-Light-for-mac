@@ -102,6 +102,8 @@ export function createFace(root, { changed, taken }) {
   };
   return {
     levels: () => ({ ...now }),
+    /** Which of the two a visitor's hand is on. */
+    holds: () => ({ red: sliders.red.held, keyboard: sliders.keyboard.held }),
     /** How far the display's Red has gone over the panel, 0 to 1. */
     tone: () => tone,
     /** Sets levels, and how much a hand holds each thumb, at once: chosen by hand, as in the film. */

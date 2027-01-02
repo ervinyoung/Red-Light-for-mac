@@ -20,7 +20,7 @@
 @media (max-width: 1239px) { .tiles { --narrow: 300px; --broad: 560px; } .tiles p { margin-top: 24px; } }
 /* A caption fades where its tile leaves the window, so that no letter of it is cut. */
 @supports (animation-timeline: view(inline)) {
-  .tiles p { animation: comes linear both, goes linear forwards; animation-timeline: view(inline); animation-range: entry 45% entry 95%, exit 5% exit 55%; }
+  .tiles p { animation: comes linear both, goes linear forwards; animation-timeline: view(inline 0px); animation-range: entry 80% entry 95%, exit 5% exit 20%; }
   @keyframes comes { from { opacity: 0; } }
   @keyframes goes { to { opacity: 0; } }
 }
@@ -28,9 +28,9 @@
 .turn { display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px; }
 .turn button { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #333336; color: var(--white); cursor: pointer; transition: background .2s, opacity .3s, scale .15s ease-out; }
 .turn button:active { scale: .94; }
-.turn button:disabled { opacity: .4; cursor: default; scale: none; }
+.turn button[aria-disabled=true] { opacity: .4; cursor: default; scale: none; }
 .turn svg { display: block; width: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (hover: hover) { .turn button:not(:disabled):hover { background: #48484a; } }
+@media (hover: hover) { .turn button:not([aria-disabled=true]):hover { background: #48484a; } }
 @media (hover: none) { .turn { display: none; } }
 
 /* On a phone each stop of the row shows one tile: the first on the page's left edge, the last on its right, the others between them. The 58px are the

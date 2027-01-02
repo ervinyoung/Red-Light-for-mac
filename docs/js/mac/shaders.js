@@ -7,13 +7,20 @@ precision highp int;
 `;
 
 const COLOR = `${WARMED}
-uniform vec4 warmth;                                      // what the app's Red does to the display (see js/warmth.js)
+uniform vec4 warmth[POINTS];                              // what the app's Red does to the display (see js/warmth.js), from its middle out to its corners
 vec3 coded(vec3 l) { l = clamp(l, 0., 1.); return mix(l * 12.92, 1.055 * pow(l, vec3(1. / 2.4)) - .055, step(.0031308, l)); }
 vec3 lightOf(vec3 c) { return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); }                 // undoes it
 vec2 pictured(vec2 p) { return (p - PICTURE.xy) / PICTURE.zw * vec2(.5, -.5) + .5; }                    // where in the display's picture a place on the lying lid is
-vec3 displayed(vec3 srgb) {                               // the light of the display where its picture has this color
+/* What Red does at a place of the lying lid's display: how far that is outside the rounded rectangle in which the red gathers says it (see js/gather.js). */
+vec4 warmthAt(vec2 p) {
+  vec2 q = INSET + RADIUS - (DISPLAY.zw - abs(p - DISPLAY.xy)) / (2. * DISPLAY.w), over = pow(max(q, 0.), vec2(POWER));
+  float far = pow(over.x + over.y, 1. / POWER) + min(max(q.x, q.y), 0.) - RADIUS;
+  float i = clamp((far - FROM) / (TO - FROM), 0., 1.) * float(POINTS - 1); int k = min(int(i), POINTS - 2);
+  return mix(warmth[k], warmth[k + 1], i - float(k));
+}
+vec3 displayed(vec3 srgb, vec2 p) {                       // the light of the display at this place, where its picture has this color
   const mat3 WIDER = mat3(.8224621, .0331941, .0170827, .1775380, .9668058, .0723974, 0, 0, .9105199);
-  return lightOf(warmed(coded(WIDER * lightOf(srgb)), warmth));
+  return lightOf(warmed(coded(WIDER * lightOf(srgb)), warmthAt(p)));
 }
 /* Half a step of noise hides the steps between the darkest grays. True black stays black. */
 vec3 finished(vec3 l) {
@@ -68,7 +75,7 @@ void main() { at = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; gl_Position = v
 export const GLOW = [WHOLE, `${HEAD}${COLOR}
 uniform sampler2D desktop;
 in vec2 at; out vec4 color;
-void main() { color = vec4(displayed(texture(desktop, at).rgb), 1); }`];
+void main() { color = vec4(displayed(texture(desktop, at).rgb, (at - .5) * vec2(2, -2) * PICTURE.zw + PICTURE.xy), 1); }`];
 
 /** The base's rectangle: for each place of it, where it is in the pictures, and which way the eye looks. */
 const OVER_BASE = `${HEAD}
@@ -239,7 +246,7 @@ vec3 display() {
   c += 23. / 255. * icon * (1. - smoothstep(.4, .9, c.g)) * clamp(.5 + inset(p, ICON, vec3(ICON.ww, 2)) / max(px, DISPLAY.z / 1000.), 0., 1.);
   /* A display is dimmer from the side. */
   float straight = dot(normalize(eye - standing), vec3(0, -hinge.w, -hinge.z));
-  return l + displayed(c) * shows * wake * mix(.15, 1., pow(clamp(straight, 0., 1.), 1.2));
+  return l + displayed(c, p) * shows * wake * mix(.15, 1., pow(clamp(straight, 0., 1.), 1.2));
 }
 
 void main() {

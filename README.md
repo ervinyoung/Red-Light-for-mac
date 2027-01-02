@@ -16,7 +16,7 @@
   </picture></a>
 </p>
 <p align="center">
-  <sub>Coming soon · Apple silicon · macOS 26 or later</sub>
+  <sub>Ten nights free, then $29 once · Apple silicon · macOS 26 or later</sub>
 </p>
 
 <p align="center">
@@ -35,8 +35,7 @@ measurement on a Mac has been published. Shown on a display, that color needs th
 the green at about 70% (computed from the color temperature).
 
 Red Light's single Red slider goes further. At 60%, the blue channel is off and green is at 60%. From 60% to
-100%, green goes down to 35% and every pixel is mixed up to 50% toward red. Night Shift's warmest is about Red at
-37%. The rest of the slider is past it.
+100%, green goes down to 17.5%. Night Shift's warmest is about Red at 37%. The rest of the slider is past it.
 
 Red fades in over 30 minutes from sunset and back out at sunrise.
 
@@ -75,13 +74,16 @@ hour. Every change you make teaches it, for that time of night in that kind of r
 morning. It steps aside for full-screen video, and design apps like Figma and Photoshop can get true colors too.
 Following the room needs a Mac with an ambient light sensor, like a MacBook.
 
-## Coming soon
+## Install Red Light
 
-Red Light will require a Mac with Apple silicon and macOS 26 or later. There is nothing to download right now.
+Red Light requires a Mac with Apple silicon and macOS 26 or later. It is free for ten nights, then $29 once.
+
+1. Download [Red-Light.dmg](https://github.com/ervinyoung/Red-Light-for-mac/releases/latest/download/Red-Light.dmg), and then drag **Red Light** to **Applications**.
+2. Open **Red Light**.
 
 ## Uninstall Red Light
 
-If you already have Red Light, follow these steps to remove it:
+To remove Red Light, follow these steps:
 
 1. In the Red Light panel, turn off the switch.
 2. In **Red Light Settings**, click **Quit Red Light**.

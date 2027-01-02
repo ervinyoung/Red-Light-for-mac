@@ -123,5 +123,6 @@ export function createPanel(host, scene, { frame, taken }) {
     draw,
     reset() { theirs = false; face.reset(); },
     get levels() { return face.levels(); },
+    get holds() { return face.holds(); },
   };
 }

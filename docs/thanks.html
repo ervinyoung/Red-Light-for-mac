@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you - Red Light for Mac</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<!-- Where Polar's checkout sends a buyer (its Success URL). On its own, so that no change to the landing page can break it. -->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100svh; display: grid; place-content: center; justify-items: center; padding: 48px 24px; background: #000; color: #f5f5f7; font: 400 17px/1.47 -apple-system, system-ui, sans-serif; text-align: center; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid #f5f5f7; outline-offset: 3px; }
+  img { width: 88px; height: 88px; }
+  h1 { margin-top: 28px; font-size: clamp(44px, 28px + 4vw, 80px); line-height: 1.06; letter-spacing: -.015em; font-weight: 600; }
+  p { max-width: 25em; margin-top: 16px; color: #a1a1a6; text-wrap: balance; }
+  .intro { font-size: 21px; line-height: 1.38; color: #f5f5f7; }
+  .key { display: flex; align-items: center; gap: 16px; max-width: 100%; margin-top: 40px; padding: 12px 12px 12px 22px; border-radius: 22px; background: #1d1d1f; }
+  code { font: 500 15px/1.4 ui-monospace, Menlo, monospace; text-align: left; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+  .pill { flex: none; padding: 11px 21px; border: 0; border-radius: 980px; background: #f5f5f7; color: #000; font: 400 17px/21px -apple-system, system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: scale .15s ease-out; }
+  .pill:active { scale: .97; }
+  .key .pill { min-width: 76px; padding: 8px 14px; background: #333336; color: #f5f5f7; font-size: 14px; line-height: 18px; }
+  .download { margin-top: 32px; }
+  .on-phone { display: none; }
+  @media (hover: none) and (pointer: coarse) { .on-mac { display: none; } .on-phone { display: block; } }
+  .small { margin-top: 40px; font-size: 14px; }
+  .small a { color: inherit; }
+</style>
+</head>
+<body>
+
+<img src="img/icon.png" alt="">
+<h1>It’s yours.</h1>
+<p class="intro">Thank you for choosing Red&nbsp;Light.</p>
+
+<div class="key" id="key" hidden><code></code><button class="pill" type="button">Copy</button></div>
+<p id="note" role="status">Your key is on its way…</p>
+
+<a class="pill download on-mac" href="https://github.com/ervinyoung/Red-Light-for-mac/releases/latest/download/Red-Light.dmg">Download Red&nbsp;Light</a>
+<p class="on-phone">Red&nbsp;Light is at redlightformac.com when you’re back at your&nbsp;Mac.</p>
+<p class="small">Questions? <a href="mailto:support@redlightformac.com">support@redlightformac.com</a></p>
+
+<script>
+// Polar adds customer_session_token to this page's address. With it the buyer's own keys can be read, from the buyer's
+// browser. Polar leaves it out for someone it already knows, and makes the key a few seconds after the payment.
+const benefit = '0a7af0d9-4eaa-4f2f-a88e-752da4d55945'                   // Store.benefitID in app/License.swift
+const box = document.getElementById('key'), code = box.querySelector('code'), copy = box.querySelector('button'), note = document.getElementById('note')
+const address = new URL(location.href)
+let token = address.searchParams.get('customer_session_token')
+try {                                                                     // out of the address, so it isn't in a bookmark or a screenshot; a reload still has it
+  if (token) sessionStorage.setItem('session', token); else token = sessionStorage.getItem('session')
+} catch {}
+history.replaceState(null, '', address.pathname)
+
+async function find() {
+  const until = Date.now() + 45000
+  while (token && Date.now() < until) {
+    try {
+      const r = await fetch(`https://api.polar.sh/v1/customer-portal/license-keys/?benefit_id=${benefit}&limit=100`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10000) })
+      if (r.status === 401 || r.status === 403) return                    // an old address: waiting won't help
+      const keys = r.ok ? (await r.json()).items.filter(k => k.status === 'granted') : []
+      if (keys.length) return keys.sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0].key      // the one just bought
+    } catch {}
+    await new Promise(done => setTimeout(done, 2000))
+  }
+}
+find().then(key => {
+  if (!key) { note.textContent = 'Your key is in your email from Polar. Open its link, then paste the key into Red Light Settings, under License.'; return }
+  code.textContent = key; box.hidden = false
+  note.textContent = 'Paste this into Red Light Settings, under License. Your email has a link back to it.'
+})
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(code.textContent); copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy' }, 2000) }
+  catch { getSelection().selectAllChildren(code) }                        // no permission: selected, ready for Command-C
+})
+</script>
+</body>
+</html>

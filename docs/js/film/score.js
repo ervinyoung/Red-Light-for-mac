@@ -1,11 +1,30 @@
-/** The film's score: any moment of it, in seconds, as one state. Nothing here knows about the page. */
+/** The film's score: any moment of it, in seconds, as one state. All it asks of the page is whether it is on a phone. */
 
+import { Gather } from '../gather.js';
 import { clamp } from '../math.js';
 import { RED } from '../panel/scales.js';
 import { sprung } from '../panel/spring.js';
 
+/** On a phone the film is over in three fifths of the time: the owner asked for that. A small window on a Mac isn't a phone. */
+const PHONE = matchMedia('(pointer: coarse) and (max-width: 734px), (pointer: coarse) and (max-height: 500px)').matches;
+
 /* When each thing begins and ends. This is the place to tune the film. */
-const TIMES = {
+const TIMES = PHONE ? {
+  leave: [-.8, -.3],
+  back: [-.4, 0],
+  lights: [0, .7],
+  camera: [-.7, 2.7],
+  lid: [.75, 2.6],
+  wake: [.7, 1.05],
+  words: [.85, 1.2],
+  button: [1.2, 1.6],
+  glow: [1.75, 2.25],
+  icon: [2.7, 2.85],
+  drop: [2.75, 3.45],
+  lift: [2.85, 3.8],
+  red: { taken: 3.9, moves: [[4, 5.4, 1], [5.75, 6.5, RED.place(.6) / RED.top]], left: 6.6 },
+  keyboard: { taken: 7.1, moves: [[7.2, 7.6, .5], [7.75, 7.88, .4], [8, 8.13, .3], [8.25, 8.38, .2], [8.5, 8.63, .1]], left: 8.75 },
+} : {
   leave: [-.8, -.3],                                         // played again, the end fades out first,
   back: [-.4, 0],                                            // and the words come back
   lights: [0, 1.5],                                          // a blade of light along the front edge, then the lid
@@ -18,8 +37,8 @@ const TIMES = {
   icon: [5.55, 5.75],
   drop: [5.6, 6.6],                                          // the panel runs out of its icon,
   lift: [5.75, 7.15],                                        // and comes to the viewer meanwhile: one move, as long as the two are tuned together
-  red: { taken: 7.25, moves: [[7.4, 9.55, 1]], left: 9.65 },
-  keyboard: { taken: 9.8, moves: [[9.95, 10.6, .5], [10.85, 11.03, .4], [11.23, 11.41, .3], [11.61, 11.79, .2], [11.99, 12.19, .1]], left: 12.35 },
+  red: { taken: 7.25, moves: [[7.4, 9.55, 1], [10.1, 11.2, RED.place(.6) / RED.top]], left: 11.35 },         // all the way, a beat, and back to where most would stay;
+  keyboard: { taken: 12.2, moves: [[12.35, 13, .5], [13.25, 13.43, .4], [13.63, 13.81, .3], [14.01, 14.19, .2], [14.39, 14.59, .1]], left: 14.75 },    // the edges take the red meanwhile
 };
 
 /** Where the film begins when it is played again. */
@@ -45,11 +64,27 @@ const moved = (t, at, moves) => moves.reduce((place, [from, to, next]) => place 
 const HELD = { response: .3, damping: .6 };
 const held = (t, { taken, left }) => sprung(t - taken, HELD) - sprung(t - left, HELD);
 
+/** The app's glow under the film's hand. Each moment of it comes from the one before, so it is stepped through from the touch on; it is kept for the next frame. */
+const STEP = 1 / 120;
+let gather, stepped = Infinity;
+function gathered(t) {
+  const { taken, moves, left } = TIMES.red;
+  if (t < stepped) { gather = new Gather(0); stepped = taken; }
+  while (stepped + STEP <= t && !(stepped > left && gather.settled)) {
+    const red = RED.value(RED.top * moved(stepped, 0, moves));
+    if (stepped < left) gather.follow(red); else gather.release(red);
+    gather.step(STEP);
+    stepped += STEP;
+  }
+  return gather;
+}
+
 /**
  * The state at `t`, everything from 0 to 1. Below 0 it is the end, on its way out.
  *   stage, words, button                                 how much they are there
  *   lights, camera, lid, wake, icon, red                 as the Mac has them (see mac/mac.js)
  *   glow                                                 the light under the keys, as it comes up
+ *   gather                                               the red on the display, which a hand gathers in its middle (see js/gather.js)
  *   out, lift, red, redGrip, keyboard, keyboardGrip      as the panel has them (see panel/createPanel.js)
  */
 export function score(t) {
@@ -68,6 +103,7 @@ export function score(t) {
     out: settle(along(t, drop)),
     lift: settle(along(t, lift)),
     red: RED.value(RED.top * moved(t, 0, red.moves)),        // the hand moves the thumb, and the scale is closer past 60%
+    gather: gathered(t),
     redGrip: held(t, red),
     keyboard: moved(t, 1, keyboard.moves),
     keyboardGrip: held(t, keyboard),

@@ -19,7 +19,7 @@ const FINGER = 22;                                        // px round the thumb'
  * go; a click that moves nothing chooses nothing.
  */
 export class Slider {
-  #spring; #grip; #goal; #held = false; #lent = 0;         // whether a hand is on the thumb, and how much the film's own holds it
+  #spring; #grip; #goal; #held = false; #moves = false; #lent = 0;       // whether a hand is on the thumb and moves it, and how much the film's own holds it
 
   constructor(el, { top, at, rest, next, spoken, follow = p => p, placed, taken, chosen = () => {} }) {
     Object.assign(this, { el, top, rest, next, spoken, follow, placed, taken, chosen });
@@ -40,6 +40,8 @@ export class Slider {
     if (this.#held) return;
     if (this.#grip.rests) this.#grip.set(grip); else this.#grip.to(grip, HOLDS);
   }
+  /** Whether a visitor's hand moves it. One that only rests on the thumb changes nothing, as in the app. */
+  get held() { return this.#held && this.#moves; }
   /** Lets go of a thumb that `put` left held, or between two places: it settles. */
   release() {
     this.#lent = 0;
@@ -74,7 +76,7 @@ export class Slider {
     let onThumb = away <= Math.max(inset, mouse ? 0 : FINGER / box().width), before, dragged = false;
     const bring = x => {
       const p = this.follow(clamp(under(x) - (onThumb ? off : 0), 0, top));
-      dragged = true;
+      dragged = this.#moves = true;
       this.#head(this.rest(p));
       this.#spring.to(p, FOLLOWS);
     };
@@ -90,6 +92,7 @@ export class Slider {
       moved: bring,
       left: kept => {
         this.#hold(false);
+        this.#moves = false;
         if (before === undefined) return;                  // it was never taken
         this.glide(kept ? this.#goal : before);
         if (kept && dragged) this.chosen(this.#goal);

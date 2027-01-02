@@ -7,7 +7,8 @@ const BUTTONS = [['Previous features', chevron('M12 4.5 6.5 10l5.5 5.5')], ['Mor
 
 const NEAR = 20;                                            // px that a tile may be past the page's edge and still count as in view
 
-/** Adds the buttons after `row`. Each brings in the nearest tile that isn't all in view on its side, and rests where there is none. */
+/** Adds the buttons after `row`. Each brings in the nearest tile that isn't all in view on its side, and rests where there is none: only in its looks and
+    its words, because a button that is `disabled` drops the keyboard's focus. */
 export function turn(row) {
   const bar = document.createElement('div'), tiles = [...row.children];
   bar.className = 'turn wide';
@@ -19,7 +20,7 @@ export function turn(row) {
   const end = tile => start(tile) + tile.offsetWidth + 2 * side() - row.clientWidth;       // and from its right one
   const before = () => tiles.findLast(tile => start(tile) < -NEAR), after = () => tiles.find(tile => end(tile) > NEAR);
   const bring = tile => tile && row.scrollBy({ left: start(tile), behavior: calm.matches ? 'instant' : 'smooth' });
-  const look = () => { back.disabled = !before(); on.disabled = !after(); };
+  const look = () => { back.ariaDisabled = !before(); on.ariaDisabled = !after(); };
 
   back.addEventListener('click', () => bring(before()));
   on.addEventListener('click', () => bring(after()));

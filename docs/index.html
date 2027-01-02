@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Red Light for Mac: blue light filter, all the way to red</title>
-<meta name="description" content="A menu bar app that takes your MacBook past Night Shift’s orange to deep red, dims the keys below macOS’s lowest, and sets itself to your room. Coming soon.">
+<meta name="description" content="A menu bar app that takes your MacBook past Night Shift’s orange to deep red, dims the keys below macOS’s lowest, and sets itself to your room. Ten nights free.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Red Light for Mac">
 <meta property="og:description" content="Your screen goes past Night Shift, all the way to red. Your keyboard goes darker than macOS’s dimmest.">
@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://redlightformac.com/img/social.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="There’s more to your Mac than macOS lets on. Under the words, an open MacBook Pro in the dark: its screen is deep red, its keys are barely lit, and Red Light’s panel is in front of it.">
+<meta property="og:image:alt" content="Night falls. Your Mac follows. Under the words, an open MacBook Pro in the dark: its screen glows amber and red, its keys are barely lit, and Red Light’s panel is in front of it.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://redlightformac.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Red Light for Mac","alternateName":"Red Light","url":"https://redlightformac.com/"}</script>
@@ -29,6 +29,7 @@
      fetch() that meets its own preload halfway, and Safari loads the picture twice. -->
 <link rel="modulepreload" href="js/main.js">
 <link rel="modulepreload" href="js/film/film.js">
+<link rel="modulepreload" href="js/gather.js">
 <link rel="modulepreload" href="js/film/layout.js">
 <link rel="modulepreload" href="js/film/score.js">
 <link rel="modulepreload" href="js/film/button.js">
@@ -59,6 +60,7 @@
 <link rel="modulepreload" href="js/drag.js">
 <link rel="modulepreload" href="js/room.js">
 <link rel="modulepreload" href="js/row.js">
+<link rel="modulepreload" href="js/send.js">
 <link rel="modulepreload" href="js/tile.js">
 <link rel="modulepreload" href="js/truecolor.js">
 <link rel="modulepreload" href="js/view.js">
@@ -72,17 +74,32 @@
 <header class="bar">
   <div class="wide">
     <span class="bar-name">Red Light for&nbsp;Mac</span>
-    <span class="soon">Coming soon</span>
+    <a class="pill at-mac" href="https://github.com/ervinyoung/Red-Light-for-mac/releases/latest/download/Red-Light.dmg" aria-label="Try it free, footnote 1">Try it free<sup>1</sup></a><a class="pill at-phone" href="#buy" aria-label="Try it free, footnote 1">Try it free<sup>1</sup></a>
   </div>
 </header>
 
 <main>
   <section class="film" aria-labelledby="film">
-    <h1 class="headline" id="film">There’s more to your&nbsp;Mac than macOS&nbsp;lets&nbsp;on.</h1>
+    <h1 class="headline" id="film">Night falls. Your&nbsp;Mac follows.</h1>
     <picture class="still">
       <source media="(max-width: 734px)" srcset="img/still-phone.webp" width="880" height="1360">
-      <img src="img/still.webp" width="2000" height="1744" loading="lazy" alt="Red Light’s panel in front of an open MacBook Pro. The Mac’s screen is deep red and its keys are barely lit.">
+      <img src="img/still.webp" width="2000" height="1744" loading="lazy" alt="Red Light’s panel in front of an open MacBook Pro. The Mac’s screen glows amber and red, and its keys are barely lit.">
     </picture>
+  </section>
+
+  <section class="loved" aria-labelledby="loved">
+    <div class="wide">
+      <h2 id="loved">Loved by people&nbsp;at</h2>
+      <ul role="list">
+        <li><img src="img/logos/tesla.svg" width="30" height="30" alt="Tesla"></li>
+        <li><img src="img/logos/xai.svg" width="25" height="27" alt="xAI"></li>
+        <li><img src="img/logos/roblox.svg" width="108" height="20" alt="Roblox"></li>
+        <li><img src="img/logos/rtx.svg" width="80" height="29" alt="RTX"></li>
+        <li><img src="img/logos/workday.svg" width="75" height="36" alt="Workday"></li>
+        <li><img src="img/logos/doordash.svg" width="151" height="18" alt="DoorDash"></li>
+        <li><img src="img/logos/stanford.svg" width="117" height="25" alt="Stanford"></li>
+      </ul>
+    </div>
   </section>
 
   <section class="feature" aria-labelledby="feature">
@@ -90,7 +107,7 @@
       <img src="img/icon-small.webp" width="52" height="52" alt="">
       <p class="name">Red Light for&nbsp;Mac</p>
       <h2 class="headline" id="feature">Redder screen.<br>Darker keys.</h2>
-      <p class="intro">Your Mac could always do this.<br><strong>Red Light gives you the controls,</strong> then sets them for you.</p>
+      <p class="intro">Set it how you like for a few&nbsp;nights.<br><strong>Red&nbsp;Light learns,</strong> then sets itself.<sup><a href="#note-2" aria-label="Footnote 2">2</a></sup></p>
     </div>
 
     <ul class="tiles" role="list" aria-label="Features">
@@ -101,7 +118,7 @@
             <div class="line"></div>
           </div>
         </div>
-        <p><strong>Night Shift stops at orange.</strong> Red&nbsp;Light goes all the&nbsp;way&nbsp;to&nbsp;red. Some studies suggest less blue light from screens at night may help you&nbsp;sleep.<sup><a href="#note-1" aria-label="Footnote 1">1</a></sup></p>
+        <p><strong>All the way to red.</strong> <a href="blue-light-filter-mac">Night&nbsp;Shift stops at&nbsp;orange.</a> Some studies suggest less blue light from screens at night may help you&nbsp;sleep.<sup><a href="#note-3" aria-label="Footnote 3">3</a></sup></p>
       </li>
       <li>
         <div class="tile keys">
@@ -109,11 +126,11 @@
           <img class="mid" src="img/keys-mid.webp" width="800" height="1148" loading="lazy" alt="">
           <img class="lit" src="img/keys-lit.webp" width="800" height="1148" loading="lazy" alt="">
         </div>
-        <p><strong>Dimmer than macOS’s dimmest.</strong><br>Down to 1/27 the&nbsp;light.</p>
+        <p><strong>Dimmer than macOS’s dimmest.</strong><br>Down to 1/27 the&nbsp;light.<sup><a href="#note-2" aria-label="Footnote 2">2</a></sup></p>
       </li>
       <li>
         <div class="tile room"><i class="sky"></i></div>
-        <p><strong>Adapts to your room.</strong> Eases&nbsp;off in bright&nbsp;light, goes&nbsp;deeper in the&nbsp;dark.</p>
+        <p><strong>Adapts to your room.</strong> Eases&nbsp;off in bright&nbsp;light, goes&nbsp;deeper in the&nbsp;dark.<sup><a href="#note-2" aria-label="Footnote 2">2</a></sup></p>
       </li>
       <li class="tile-wide">
         <div class="tile true-color">
@@ -121,17 +138,24 @@
             <i class="tv" data-seat="next"></i><i class="youtube" data-seat="then"></i><i class="photoshop" data-seat="last"></i><i class="figma" data-seat="front"></i>
           </div>
         </div>
-        <p><strong>Knows when color matters.</strong> Steps&nbsp;aside for movies, YouTube, Figma and Photoshop, then comes&nbsp;back.</p>
+        <p><strong>Knows when color matters.</strong> Steps&nbsp;aside for movies, YouTube, Figma and Photoshop, then comes&nbsp;back.<sup><a href="#note-4" aria-label="Footnote 4">4</a></sup></p>
       </li>
     </ul>
   </section>
 
-  <section class="close" aria-labelledby="close">
+  <section class="letter" aria-label="Why I made it">
+    <div class="wide">
+      <p>I made Red&nbsp;Light to solve everything wrong with working on your&nbsp;Mac at&nbsp;night&nbsp;– <strong>and&nbsp;I&nbsp;think you’ll love&nbsp;it.</strong></p>
+      <p class="signed">Ervin</p>
+    </div>
+  </section>
+
+  <section class="close" id="buy" aria-labelledby="close">
     <div class="wide words">
       <img src="img/icon-small.webp" width="52" height="52" alt="">
       <h2 class="headline" id="close">Tonight, turn it on.</h2>
-      <p class="soon">Coming soon</p>
-      <p class="needs">Apple silicon, macOS 26 or later.</p>
+      <p class="buttons"><a class="pill large at-mac" href="https://github.com/ervinyoung/Red-Light-for-mac/releases/latest/download/Red-Light.dmg" aria-label="Try it free, footnote 1">Try it free<sup>1</sup></a><a class="pill large at-phone" href="mailto:?subject=Red%20Light%20for%20Mac&amp;body=https%3A%2F%2Fredlightformac.com%2F">Send to my&nbsp;Mac</a><a class="pill large quiet" href="https://buy.polar.sh/polar_cl_0qdQZ0r0MiZ9BcYnkvqaOuRhcEFP04vhGqsWc21q99T?theme=dark">Buy&ensp;$29</a></p>
+      <p class="needs" role="status">No card needed to try it. One-&NoBreak;time&nbsp;purchase.<br>Apple silicon, macOS 26 or later.</p>
     </div>
   </section>
 </main>
@@ -139,10 +163,16 @@
 <footer>
   <div class="wide">
     <ol>
-      <li id="note-1">In a <a href="https://doi.org/10.1038/s42003-023-04598-4">lab study of 72&nbsp;men</a>, a display with less of the light that affects the body&nbsp;clock helped them fall asleep faster, but only clearly at the brightest of four settings (Schöllhorn et&nbsp;al., 2023). A <a href="https://doi.org/10.1016/j.sleh.2021.03.005">trial of iPhone Night&nbsp;Shift</a> in 167&nbsp;young adults found no overall difference in sleep (Duraccio et&nbsp;al., 2021). Red&nbsp;Light itself hasn’t been tested in a sleep&nbsp;study.</li>
+      <li id="note-1">Free for 10&nbsp;days, then $29 once, for up to three Macs. Requires Apple silicon and macOS&nbsp;26 or&nbsp;later.</li>
+      <li id="note-2">Requires a MacBook&nbsp;Air or MacBook&nbsp;Pro.</li>
+      <li id="note-3"><a href="https://doi.org/10.1038/s42003-023-04598-4">Schöllhorn et&nbsp;al., 2023</a>. Results varied with screen brightness.</li>
+      <li id="note-4">Automatic for full-screen video. Asks first in design&nbsp;apps.</li>
     </ol>
-    <p>Keyboard light and adapting to the room need a&nbsp;MacBook. Red&nbsp;Light steps aside for full-screen video, and asks before it does for a design&nbsp;app. Night&nbsp;Shift is simulated from 2,837&nbsp;K, <a href="https://doi.org/10.1177/1477153517748189">measured on an&nbsp;iPad</a>. Red&nbsp;Light is not a medical&nbsp;device and is not affiliated with Apple, Adobe, Figma or&nbsp;Google. Apple&nbsp;TV, Mac, MacBook, macOS and Night&nbsp;Shift are trademarks of Apple&nbsp;Inc., registered in the U.S.&nbsp;and other&nbsp;countries. Figma, Photoshop and YouTube are trademarks of Figma,&nbsp;Inc., Adobe&nbsp;Inc. and Google&nbsp;LLC.</p>
-    <nav aria-label="More"><a href="https://github.com/ervinyoung/Red-Light-for-mac">GitHub</a></nav>
+    <p>Screens simulated, with Night&nbsp;Shift at its warmest. Mac and Night&nbsp;Shift are trademarks of Apple&nbsp;Inc. Other names and logos belong to their owners, who don’t endorse this&nbsp;app.</p>
+    <div class="last">
+      <p>© 2026 Ervin Young</p>
+      <nav aria-label="Footer"><a href="mailto:support@redlightformac.com">Support</a><a href="https://polar.sh/red-light-mac/portal">License Key</a><a href="privacy.html">Privacy</a></nav>
+    </div>
   </div>
 </footer>
 
