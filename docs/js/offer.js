@@ -1,13 +1,12 @@
 /**
  * The launch offer: $14 for the first 100 buyers, in the corner. It comes when the film is over or the page is scrolled, and is there to the page's end.
- * Once closed it stays closed. The page can't know how many were sold: when the discount at Polar is used up, take out its call in js/main.js and the $14
- * in index.html.
+ * Closed, it is gone until the page is loaded again: the owner wants it back then. The page can't know how many were sold: when the discount at Polar is
+ * used up, take out its call in js/main.js and the $14 in index.html.
  */
-const KEY = 'launch-offer', CROSS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>';
+const CROSS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>';
 
 /** `film` has the eye to itself until it ends, and `buy` has the link to the checkout. */
 export function offer(film, buy) {
-  try { if (localStorage.getItem(KEY)) return; } catch {}                // no storage: it is there on every visit
   const card = document.createElement('aside');
   card.className = 'launch away';
   card.ariaLabel = 'Launch offer';
@@ -23,6 +22,5 @@ export function offer(film, buy) {
   card.querySelector('.shut').addEventListener('click', () => {
     page.classList.remove('offered');
     card.classList.add('away');
-    try { localStorage.setItem(KEY, 'closed'); } catch {}
   });
 }

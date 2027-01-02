@@ -3,13 +3,13 @@
  * the open Mac, one for each kind of light, and one of the shut Mac in the room's. Its lid is drawn from its own shape, wearing light traced for
  * every angle, so it moves smoothly at any speed and is sharp at any size. What the display lights, it lights live.
  */
-import model from './model.js';
-import { whenDensityChanges } from '../gl.js';
-import { P3 } from '../warmth.js';
-import { viewIn, cornersOf, DISPLAY, PICTURE } from './stage.js';
-import { painter } from './painter.js';
+import model from './model.js?v=68564163';
+import { whenDensityChanges } from '../gl.js?v=68564163';
+import { P3 } from '../warmth.js?v=68564163';
+import { viewIn, cornersOf, DISPLAY, PICTURE } from './stage.js?v=68564163';
+import { painter } from './painter.js?v=68564163';
 
-export { FRAME } from './stage.js';
+export { FRAME } from './stage.js?v=68564163';
 
 const IMAGES = new URL('../../img/mac/', import.meta.url);
 /** The base's pictures come in these sizes, the smallest first: how many pixels it is across. The display's picture comes in the same three. */

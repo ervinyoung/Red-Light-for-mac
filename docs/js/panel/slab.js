@@ -3,9 +3,9 @@
  * it is flat it is macOS's own, lifted or not: one frost from edge to edge, a thin line of light around it, a thinner dark one around that, and a shadow.
  */
 
-import { createProgram, createTarget } from './gl.js';
-import { createScenery } from './scenery.js';
-import { P3 } from '../warmth.js';
+import { createProgram, createTarget } from './gl.js?v=68564163';
+import { createScenery } from './scenery.js?v=68564163';
+import { P3 } from '../warmth.js?v=68564163';
 
 /** How far past the panel its shadow falls, in the panel's points. */
 export const REACH = 76;

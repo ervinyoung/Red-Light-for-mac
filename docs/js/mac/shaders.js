@@ -1,5 +1,5 @@
 /** What the graphics chip draws. Light is added up as light, in the primaries of Display P3, and only coded for the screen at the end. */
-import { P3, WARMED } from '../warmth.js';
+import { P3, WARMED } from '../warmth.js?v=68564163';
 
 const HEAD = `#version 300 es
 precision highp float;

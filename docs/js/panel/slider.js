@@ -1,6 +1,6 @@
-import { drag } from '../drag.js';
-import { clamp } from '../math.js';
-import { Spring } from './spring.js';
+import { drag } from '../drag.js?v=68564163';
+import { clamp } from '../math.js?v=68564163';
+import { Spring } from './spring.js?v=68564163';
 
 /* The app's springs: under a hand, let go, and the thumb as it is taken. */
 const FOLLOWS = { response: .1, damping: .9 }, SETTLES = { response: .36, damping: .82 }, HOLDS = { response: .3, damping: .6 };

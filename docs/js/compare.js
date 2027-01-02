@@ -1,8 +1,8 @@
 /** The tile with a line to drag between Night Shift and Red Light. */
 
-import { drag } from './drag.js';
-import { clamp, mix } from './math.js';
-import { ease, whenSeen } from './view.js';
+import { drag } from './drag.js?v=68564163';
+import { clamp, mix } from './math.js?v=68564163';
+import { ease, whenSeen } from './view.js?v=68564163';
 
 const FROM = 94, LEAST = 6, MOST = 94;                      // the line's place, in percent of the display
 const SWEEPS = 2200, SETTLED = 1900, COMES = 300;           // ms: it sweeps in, and has all but stopped there; it comes to a finger

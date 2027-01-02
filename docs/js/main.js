@@ -1,14 +1,14 @@
 /** The page: which part does what. Without this script everything is there, at rest. */
 
-import { film } from './film/film.js';
-import './got.js';
-import { compare } from './compare.js';
-import { offer } from './offer.js';
-import { room } from './room.js';
-import { turn } from './row.js';
-import { send } from './send.js';
-import { trueColor } from './truecolor.js';
-import { whenNear, whenSeen } from './view.js';
+import { film } from './film/film.js?v=68564163';
+import './got.js?v=68564163';
+import { compare } from './compare.js?v=68564163';
+import { offer } from './offer.js?v=68564163';
+import { room } from './room.js?v=68564163';
+import { turn } from './row.js?v=68564163';
+import { send } from './send.js?v=68564163';
+import { trueColor } from './truecolor.js?v=68564163';
+import { whenNear, whenSeen } from './view.js?v=68564163';
 
 const $ = selector => document.querySelector(selector), tiles = $('.tiles');
 

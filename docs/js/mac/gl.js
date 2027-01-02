@@ -1,6 +1,6 @@
 /** The little of WebGL the Mac needs: programs, pictures and triangles. */
 
-import { linked } from '../gl.js';
+import { linked } from '../gl.js?v=68564163';
 
 /** A program from its two parts, each a text. Returns `use()`, and setters for its uniforms: `set(name, ...numbers)`, `int(name, i)`, `many(name, vec4s)`. */
 export function program(gl, [vertex, fragment], constants = {}) {

@@ -3,14 +3,14 @@
  * This hides loading, the clock, pause and replay, the visitor's hand, and what stands there when something is missing.
  */
 
-import { Gather } from '../gather.js';
-import { createMac } from '../mac/mac.js';
-import { clamp } from '../math.js';
-import { createPanel } from '../panel/createPanel.js';
-import { KEYBOARD } from '../panel/scales.js';
-import { createButton } from './button.js';
-import { macIn, panelIn } from './layout.js';
-import { score, AGAIN, OPENS, ARRIVED, LENGTH } from './score.js';
+import { Gather } from '../gather.js?v=68564163';
+import { createMac } from '../mac/mac.js?v=68564163';
+import { clamp } from '../math.js?v=68564163';
+import { createPanel } from '../panel/createPanel.js?v=68564163';
+import { KEYBOARD } from '../panel/scales.js?v=68564163';
+import { createButton } from './button.js?v=68564163';
+import { macIn, panelIn } from './layout.js?v=68564163';
+import { score, AGAIN, OPENS, ARRIVED, LENGTH } from './score.js?v=68564163';
 
 const WHAT = 'A MacBook Pro opens. Its screen goes from full color to deep red, then back to a softer red, and its keys go dim.';
 /** How bright the keys look at a place on their slider: to the eye, lightness is the cube root of light, so every step down shows. */

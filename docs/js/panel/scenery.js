@@ -1,7 +1,7 @@
 /** What lies behind the glass, as a texture of the panel's own: a part of the scene, in the display's colors. */
 
-import { clamp } from '../math.js';
-import { P3 } from '../warmth.js';
+import { clamp } from '../math.js?v=68564163';
+import { P3 } from '../warmth.js?v=68564163';
 
 /* Safari hands one WebGL canvas to another by way of sRGB, which clips the display's reds, and waits for all of it. So there the scene's own
    context is asked for the pixels, and while the scene moves they are used a frame later, when they are there without waiting. */

@@ -1,6 +1,6 @@
 /** The row of tiles, which goes on past the window's edge: two buttons under it, for who has a mouse. */
 
-import { calm } from './view.js';
+import { calm } from './view.js?v=68564163';
 
 const chevron = d => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
 const BUTTONS = [['Previous features', chevron('M12 4.5 6.5 10l5.5 5.5')], ['More features', chevron('m8 4.5 5.5 5.5L8 15.5')]];

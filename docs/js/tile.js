@@ -1,6 +1,6 @@
 /** What the two tiles with a piece of Red Light's panel share: its glass, their words and their button. */
 
-import { calm } from './view.js';
+import { calm } from './view.js?v=68564163';
 
 /** Fades `elements` out, has `change` give them their new words, and fades them in. */
 export function reword(elements, change) {

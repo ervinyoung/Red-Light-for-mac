@@ -1,11 +1,11 @@
 /** How the panel's face behaves: the app's levels, their words, and what each control does, on an evening in a dim room. */
 
-import { FACE } from './markup.js';
-import { colorPanel, colorThumb, colorTrack } from './colors.js';
-import { Slider } from './slider.js';
-import { RED, KEYBOARD } from './scales.js';
-import { IN_AN_HOUR, SUNRISE } from '../desktop.js';
-import { clamp } from '../math.js';
+import { FACE } from './markup.js?v=68564163';
+import { colorPanel, colorThumb, colorTrack } from './colors.js?v=68564163';
+import { Slider } from './slider.js?v=68564163';
+import { RED, KEYBOARD } from './scales.js?v=68564163';
+import { IN_AN_HOUR, SUNRISE } from '../desktop.js?v=68564163';
+import { clamp } from '../math.js?v=68564163';
 
 const SCALES = { red: RED, keyboard: KEYBOARD };
 /* What the app might pick here, after a few evenings with someone: 30% and Extra Dim 4 for the night; no Red, and the keyboard at 51%, for the day. */

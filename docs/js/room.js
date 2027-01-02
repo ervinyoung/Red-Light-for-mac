@@ -1,12 +1,12 @@
 /** The tile with the top of the panel: as the room gets lighter, Red eases off by itself, and in the dark it comes back. */
 
-import { mix } from './math.js';
-import { colorPanel, colorThumb, colorTrack } from './panel/colors.js';
-import { GLANCE } from './panel/markup.js';
-import { RED } from './panel/scales.js';
-import { glass, press, reword } from './tile.js';
-import { ease, whenSeen } from './view.js';
-import { ink, warmth } from './warmth.js';
+import { mix } from './math.js?v=68564163';
+import { colorPanel, colorThumb, colorTrack } from './panel/colors.js?v=68564163';
+import { GLANCE } from './panel/markup.js?v=68564163';
+import { RED } from './panel/scales.js?v=68564163';
+import { glass, press, reword } from './tile.js?v=68564163';
+import { ease, whenSeen } from './view.js?v=68564163';
+import { ink, warmth } from './warmth.js?v=68564163';
 
 /** What the app starts from at 2 AM in each kind of room. The tile rests in the dark one. */
 const ROOMS = [{ name: 'Dark', red: .9 }, { name: 'Dim', red: .45 }, { name: 'Lit', red: 0 }];

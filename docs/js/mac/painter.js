@@ -1,13 +1,13 @@
 /** Draws the Mac on the graphics chip: the base from its traced pictures, and the lid from its own shape. */
-import model from './model.js';
-import { ICON } from '../desktop.js';
-import { OUTLINE, POINTS } from '../gather.js';
-import { clamp, smooth } from '../math.js';
-import { warmth } from '../warmth.js';
-import { angleOf, pictured, PICTURE } from './stage.js';
-import { program, texture, triangles } from './gl.js';
-import { lidMesh } from './lid.js';
-import { GLOW, SPILL, BASE, FRONT, LID } from './shaders.js';
+import model from './model.js?v=68564163';
+import { ICON } from '../desktop.js?v=68564163';
+import { OUTLINE, POINTS } from '../gather.js?v=68564163';
+import { clamp, smooth } from '../math.js?v=68564163';
+import { warmth } from '../warmth.js?v=68564163';
+import { angleOf, pictured, PICTURE } from './stage.js?v=68564163';
+import { program, texture, triangles } from './gl.js?v=68564163';
+import { lidMesh } from './lid.js?v=68564163';
+import { GLOW, SPILL, BASE, FRONT, LID } from './shaders.js?v=68564163';
 
 /** How bright the display's light on the base is at its strongest, where the room's is 1. */
 const DISPLAY_LIGHT = 4;

@@ -1,6 +1,6 @@
 /** Springs in Apple's terms, response in seconds and damping as a ratio, and the one frame that they and the drawing share. */
 
-import { clamp } from '../math.js';
+import { clamp } from '../math.js?v=68564163';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 

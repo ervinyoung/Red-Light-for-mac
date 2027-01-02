@@ -1,7 +1,7 @@
 /** The panel's way from its menu bar icon to the visitor: where and what the glass is at every moment of it. Lengths are the panel's points. */
 
-import { ICON, PANEL } from '../desktop.js';
-import { mix, smooth } from '../math.js';
+import { ICON, PANEL } from '../desktop.js?v=68564163';
+import { mix, smooth } from '../math.js?v=68564163';
 
 /** The app's panel, unfolded: its width, its height as measured in a screenshot, and the radius of its corners. */
 export const WIDE = 303, TALL = 385.7915;

@@ -1,6 +1,6 @@
 /** Things that happen once, when they come into view. */
 
-import { smooth } from './math.js';
+import { smooth } from './math.js?v=68564163';
 
 /** Whether the visitor wants things to stand still: `calm.matches`. */
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');

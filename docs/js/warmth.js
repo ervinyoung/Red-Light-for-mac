@@ -2,7 +2,7 @@
  * What the app's Red does to a color: the one place that knows the engine's curve, warmthCurve in engine/redlight.swift.
  * Red turns down the green and blue of the display itself, and a Mac's display is Display P3. So colors here are coded, 0 to 1, in its primaries.
  */
-import { clamp, mix } from './math.js';
+import { clamp, mix } from './math.js?v=68564163';
 
 /** Whether WebGL can draw in Display P3. Where it can't, what is drawn must be brought back to sRGB. */
 export const P3 = 'drawingBufferColorSpace' in (globalThis.WebGL2RenderingContext?.prototype ?? {});

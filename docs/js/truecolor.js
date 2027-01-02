@@ -1,9 +1,9 @@
 /** The tile about true color: one app after another comes to the front, and Red Light says that it keeps its red off it. */
 
-import { colorPanel } from './panel/colors.js';
-import { TRUE_COLOR } from './panel/markup.js';
-import { glass, press, reword } from './tile.js';
-import { ease, whenSeen } from './view.js';
+import { colorPanel } from './panel/colors.js?v=68564163';
+import { TRUE_COLOR } from './panel/markup.js?v=68564163';
+import { glass, press, reword } from './tile.js?v=68564163';
+import { ease, whenSeen } from './view.js?v=68564163';
 
 /** The apps, in the order in which they come. The tile rests on the last. */
 const APPS = [{ name: 'TV', video: true }, { name: 'YouTube', video: true }, { name: 'Photoshop' }, { name: 'Figma' }];

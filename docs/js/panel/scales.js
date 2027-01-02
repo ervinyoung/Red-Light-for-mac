@@ -1,7 +1,7 @@
 /** What the app's two scales mean: their places, steps, words, what their tracks show, and the light the keys give. From RedLightApp.swift. */
 
-import { clamp, mix } from '../math.js';
-import { warmed } from '../warmth.js';
+import { clamp, mix } from '../math.js?v=68564163';
+import { warmed } from '../warmth.js?v=68564163';
 
 const share = p => `${Math.round(100 * p)}%`;
 

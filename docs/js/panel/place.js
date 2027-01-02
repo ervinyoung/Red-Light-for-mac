@@ -1,6 +1,6 @@
 /** Where the panel is: flat places on a display seen in perspective, as 3 x 3 matrices, [a b c d e f g h 1] by rows. */
 
-import { mix } from '../math.js';
+import { mix } from '../math.js?v=68564163';
 
 /** The matrix that puts a rectangle, w by h, on four corners: top left, top right, bottom right, bottom left. */
 export function onto([[x0, y0], [x1, y1], [x2, y2], [x3, y3]], w = 1, h = 1) {

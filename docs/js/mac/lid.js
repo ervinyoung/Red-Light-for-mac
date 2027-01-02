@@ -3,7 +3,7 @@
  * the lying lid (x, distance from the hinge, height), where its light is in the table of the lid's light (column and row), and the first and the last
  * row that are its own: a strip of the edge has two, the flat back and the cover's slope an even grid each. The glass has none.
  */
-import { clamp } from '../math.js';
+import { clamp } from '../math.js?v=68564163';
 
 const GLASS = [-1, -1], STRIDE = 7;
 

@@ -1,8 +1,8 @@
 /** The panel's colors. It is on the display too, so all of it turns red with that. */
 
-import { RADIUS, WAY, LONG } from './markup.js';
-import { clamp, mix } from '../math.js';
-import { warmed, ink } from '../warmth.js';
+import { RADIUS, WAY, LONG } from './markup.js?v=68564163';
+import { clamp, mix } from '../math.js?v=68564163';
+import { warmed, ink } from '../warmth.js?v=68564163';
 
 /* The app's blue, in Display P3, and the red it goes over to: as the display warms it, blue would turn green. */
 const BLUE = [.22, .483, .966], EMBER = [.78, .3, .1];

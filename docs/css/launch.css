@@ -43,6 +43,7 @@
 @keyframes rise { from { opacity: 0; scale: .7 .3; } }
 .scene::before { transform-origin: 50% 100%; }
 .got h2 { margin-top: 48px; font-size: clamp(40px, 28px + 2.6vw, 64px); line-height: 1.07; letter-spacing: -.015em; text-wrap: balance; }
+.got h2:focus { outline: none; }                                          /* it has the focus only so that it is read out first */
 .got p { max-width: 24em; margin-top: 16px; font-size: 19px; line-height: 1.42; font-weight: 400; color: #a1a1a6; text-wrap: balance; }
 .got .again { margin-top: 36px; font-size: 14px; }
 .got .again a { padding-block: 12px; color: var(--white); text-decoration: underline; text-underline-offset: 3px; }

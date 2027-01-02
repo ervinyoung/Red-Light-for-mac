@@ -1,8 +1,8 @@
 /** Where the Mac and the panel are on a stage of any size: one function without corners, so that nothing jumps while a window is resized. */
 
-import { FRAME } from '../mac/mac.js';
-import { clamp, mix, smooth } from '../math.js';
-import { TALL, WIDE } from '../panel/journey.js';
+import { FRAME } from '../mac/mac.js?v=68564163';
+import { clamp, mix, smooth } from '../math.js?v=68564163';
+import { TALL, WIDE } from '../panel/journey.js?v=68564163';
 
 /** The panel's height for its width, and the least it is wide above the lid. */
 const SHAPE = TALL / WIDE, LEAST = 260;

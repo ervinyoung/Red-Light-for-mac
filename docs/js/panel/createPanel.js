@@ -1,13 +1,13 @@
 /** Red Light's panel, live: liquid glass over a Mac's display, from its menu bar icon to the visitor's hand. */
 
-import { createFace } from './face.js';
-import { createSlab, REACH, SEES } from './slab.js';
-import { glassAt, WIDE, TALL } from './journey.js';
-import { soon } from './spring.js';
-import { onto, put, inverse, between, box, css } from './place.js';
-import { PANEL } from '../desktop.js';
-import { whenDensityChanges } from '../gl.js';
-import { warmed } from '../warmth.js';
+import { createFace } from './face.js?v=68564163';
+import { createSlab, REACH, SEES } from './slab.js?v=68564163';
+import { glassAt, WIDE, TALL } from './journey.js?v=68564163';
+import { soon } from './spring.js?v=68564163';
+import { onto, put, inverse, between, box, css } from './place.js?v=68564163';
+import { PANEL } from '../desktop.js?v=68564163';
+import { whenDensityChanges } from '../gl.js?v=68564163';
+import { warmed } from '../warmth.js?v=68564163';
 
 /**
  * Puts the panel in `host`, a positioned element over `scene`: a WebGL canvas that may change every frame. The scene must show the desktop

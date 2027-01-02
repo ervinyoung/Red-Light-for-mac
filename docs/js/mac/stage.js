@@ -2,8 +2,8 @@
  * Where everything is. The Mac was traced for one camera, in a stage of 1440 by 900 px. Here a point of the room (in centimeters) finds its
  * place in that stage, and the stage its place in a canvas.
  */
-import model from './model.js';
-import { FROM, SHAPE } from '../desktop.js';
+import model from './model.js?v=68564163';
+import { FROM, SHAPE } from '../desktop.js?v=68564163';
 
 /** How much smaller the Mac is where the camera starts from. */
 const AWAY = .07;

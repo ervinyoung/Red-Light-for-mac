@@ -1,9 +1,9 @@
 /** The film's score: any moment of it, in seconds, as one state. All it asks of the page is whether it is on a phone. */
 
-import { Gather } from '../gather.js';
-import { clamp } from '../math.js';
-import { RED } from '../panel/scales.js';
-import { sprung } from '../panel/spring.js';
+import { Gather } from '../gather.js?v=68564163';
+import { clamp } from '../math.js?v=68564163';
+import { RED } from '../panel/scales.js?v=68564163';
+import { sprung } from '../panel/spring.js?v=68564163';
 
 /** On a phone the film is over in three fifths of the time: the owner asked for that. A small window on a Mac isn't a phone. */
 const PHONE = matchMedia('(pointer: coarse) and (max-width: 734px), (pointer: coarse) and (max-height: 500px)').matches;
