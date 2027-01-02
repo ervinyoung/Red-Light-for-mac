@@ -1,7 +1,9 @@
 /** The page: which part does what. Without this script everything is there, at rest. */
 
 import { film } from './film/film.js';
+import './got.js';
 import { compare } from './compare.js';
+import { offer } from './offer.js';
 import { room } from './room.js';
 import { turn } from './row.js';
 import { send } from './send.js';
@@ -20,6 +22,7 @@ room($('.room'));
 trueColor($('.true-color'));
 turn(tiles);
 send($('.close .at-phone'), $('.needs'));
+offer($('.film'), $('.close'));
 
 /* A press shows (:active in the styles) while the finger is down. Without a listener for touches, iOS tells the page of a finger only once it has left. */
 addEventListener('touchstart', () => {}, { passive: true });

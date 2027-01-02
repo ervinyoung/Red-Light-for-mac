@@ -94,6 +94,7 @@ export function film(section) {
     stage.style.opacity = state.stage;
     stage.style.visibility = '';
     button(over() ? 'replay' : playing ? 'pause' : 'play', playing ? state.button : 1);
+    if (t >= end()) section.dispatchEvent(new Event('ended'));
     if (goes() || lit !== keyboard || taken && own && !own.settled) next();
   }
 
