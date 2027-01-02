@@ -54,14 +54,21 @@ footer a:active { color: var(--white); }
 .feature { padding-top: var(--section); }
 .close { padding-block: var(--section); }
 .close .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-/* Where the people who use it work. One quiet row, in one gray; each logo has its own height, so that none looks bigger than the others. */
+/* Where the people who use it work, in one gray; each logo has its own height, so that none looks bigger than the others. The best known are in the middle:
+   of the one row, and in a smaller window of three, with two, three and two. */
 .loved { padding-top: calc(.3 * var(--section)); text-align: center; }          /* the film has black of its own under the Mac */
-.loved h2 { font-size: 17px; line-height: 21px; font-weight: 400; color: var(--gray); }
-.loved ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px clamp(32px, 4vw, 64px); margin-top: 32px; padding: 0; list-style: none; }
-.loved img { opacity: .62; }
 @media (max-width: 1068px) and (min-width: 735px) and (orientation: portrait) { .loved { padding-top: 0; } }
-@media (max-width: 1068px) { .loved ul { max-width: 520px; margin-inline: auto; } }
-@media (max-width: 734px) { .loved ul { gap: 28px 36px; max-width: 300px; } .loved img { zoom: .86; } }
+.loved h2 { font-size: 17px; line-height: 21px; font-weight: 400; color: var(--gray); }
+.loved ul { display: flex; align-items: center; justify-content: center; gap: clamp(36px, 4.6vw, 64px); margin-top: 32px; padding: 0; list-style: none; }
+.loved img { opacity: .62; }
+.loved [alt=Workday] { translate: 0 -4px; }                              /* its word is in line with the others, not its arch */
+@media (max-width: 900px) {
+  .loved ul { display: block; margin-top: 20px; }
+  .loved li { display: inline; }
+  .loved li:is(:nth-child(2), :nth-child(5))::after { content: "\A"; white-space: pre; }      /* the line ends here */
+  .loved img { display: inline-block; vertical-align: middle; margin: 14px 22px; }
+}
+@media (max-width: 374px) { .loved img { margin-inline: 12px; } }
 @media (prefers-contrast: more) { .loved img { opacity: 1; } }
 .letter { padding-top: var(--section); }
 .letter p { max-width: 21em; font-size: clamp(26px, 15px + 1.7vw, 44px); line-height: 1.18; letter-spacing: -.012em; color: var(--gray); text-wrap: pretty; }
